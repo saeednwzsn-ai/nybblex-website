@@ -90,7 +90,7 @@ PK = {p[0]:p for p in P}
 def frame(p, light=False):
     k,n,u,host = p[0],p[1],p[2],p[3]
     has = os.path.exists(os.path.join(ROOT,"assets","work",k+".jpg"))
-    inner = f'<img src="/assets/work/{k}.jpg" alt="{n} website" loading="lazy" width="1200" height="750">' if has else f'<div class="ph">{n}</div>'
+    inner = f'<img src="/assets/work/{k}.jpg?v={V}" alt="{n} website" loading="lazy" width="1200" height="750">' if has else f'<div class="ph">{n}</div>'
     return f'<div class="frame{" light-frame" if light else ""}"><div class="bar"><i></i><i></i><i></i><span>{host or n.lower().replace(" ","")}</span></div>{inner}</div>'
 GO = '<span class="go">'+ARR+'</span>'
 def case(p, cls="", light=False):
@@ -102,7 +102,7 @@ def case(p, cls="", light=False):
 def logo_card(p):
     k,n,u,host,d,tags,_ = p
     tg = "".join(f"<span>{t}</span>" for t in tags)
-    return f'<a class="lcard" href="{u}" target="_blank" rel="noopener"><div class="lg"><img src="/assets/logos/{k}.png" alt="{n} logo" loading="lazy"></div><div class="lm"><h3>{n}</h3><p>{d}</p><div class="tags">{tg}</div></div><span class="go">{ARR}</span></a>'
+    return f'<a class="lcard" href="{u}" target="_blank" rel="noopener"><div class="lg"><img src="/assets/logos/{k}.png?v={V}" alt="{n} logo" loading="lazy"></div><div class="lm"><h3>{n}</h3><p>{d}</p><div class="tags">{tg}</div></div><span class="go">{ARR}</span></a>'
 def cta(title='Let&rsquo;s build something <em>worth</em> clicking.'):
     return f'''<section class="dark big-cta"><div class="wrap">
 <span class="label">Start a project</span>
@@ -111,8 +111,8 @@ def cta(title='Let&rsquo;s build something <em>worth</em> clicking.'):
 </div></section>'''
 
 # ---------------- HOME
-names = [p[1] for p in P]
-marq = "".join(f"<span>{n}</span>" for n in names*2)
+def mlogo(p): return f'<span><img{" class=inv" if p[0]=="nobody-told-me" else ""} src="/assets/logos/{p[0]}.png?v={V}" alt="{p[1]}" height="44" loading="lazy"></span>'
+marq = "".join(mlogo(p) for p in P*2)
 home = f'''
 <section class="hero"><div class="wrap">
 <span class="label rise">Web design &amp; development studio</span>
