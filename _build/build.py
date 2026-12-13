@@ -81,13 +81,12 @@ P = [
  ("oxford-axe","Oxford Axe Throwing","https://oxfordaxethrowing.com/","oxfordaxethrowing.com","Booking platform with real-time reservations, digital waivers, member pricing and Square payments. Supported for five years.",["WordPress","WooCommerce Bookings","Square"],1),
  ("guildhawk","Guildhawk","https://www.guildhawk.com/","guildhawk.com","Moved from another CMS to WordPress, with a refreshed design.",["Migration","WordPress"],1),
  ("nobody-told-me","Nobody Told Me","https://nobodytoldme.com/","nobodytoldme.com","Content site with a LearnDash course platform, Shopify sales and Zapier and Mailchimp automation.",["WordPress","LearnDash","Automation"],1),
- ("vintage-dreams","Vintage Dreams","https://www.vintagedreams.co.uk/","vintagedreams.co.uk","Wedding car hire website, designed and built from scratch on WordPress.",["Design","WordPress"],1),
- ("akkordia","Akkordia","https://akkordia.ai/","akkordia.ai","Product website designed with Claude and published by Nybblex.",["AI-assisted design"],1),
- ("total-ff","Total FF","https://totalff.co.uk/","totalff.co.uk","Designed and built from scratch on WordPress.",["Design","WordPress"],1),
- ("rosemont","Rosemont","https://rosemontresidences.com/","rosemontresidences.com","Residential website with property listings and enquiry forms, delivered on a tight timeline.",["WordPress","Divi"],0),
- ("my-shoperon","My Shoperon","","","Custom website and app showcase for a parcel management platform.",["WordPress","Divi"],0),
- ("campus-agency","The Campus Agency","https://thecampusagency.com/","thecampusagency.com","Conversion-focused custom design with lead form integration. In service for four years.",["WordPress","Elementor"],0),
+ ("vintage-dreams","Vintage Dreams","https://www.vintagedreams.co.uk/","vintagedreams.co.uk","Wedding car hire website, designed and built from scratch.",["Design","WordPress"],0),
+ ("akkordia","Akkordia","https://akkordia.ai/","akkordia.ai","Product website designed with Claude and published by Nybblex.",["AI-assisted design"],0),
+ ("total-ff","Total Foundations & Frames","https://totalff.co.uk/","totalff.co.uk","Construction company website, designed and built from scratch.",["Design","WordPress"],0),
+ ("rosemont","Rosemont Residences","https://rosemontresidences.com/","rosemontresidences.com","Residential website with property listings and enquiry forms, delivered on a tight timeline.",["WordPress","Divi"],0),
 ]
+PK = {p[0]:p for p in P}
 def frame(p, light=False):
     k,n,u,host = p[0],p[1],p[2],p[3]
     has = os.path.exists(os.path.join(ROOT,"assets","work",k+".jpg"))
@@ -100,6 +99,10 @@ def case(p, cls="", light=False):
     body = f'{frame(p,light)}<div class="meta"><div><h3>{n}</h3><p>{d}</p><div class="tags">{tg}</div></div>{GO if u else ""}</div>'
     return f'<a class="case {cls}" href="{u}" target="_blank" rel="noopener">{body}</a>' if u else f'<div class="case {cls}">{body}</div>'
 
+def logo_card(p):
+    k,n,u,host,d,tags,_ = p
+    tg = "".join(f"<span>{t}</span>" for t in tags)
+    return f'<a class="lcard" href="{u}" target="_blank" rel="noopener"><div class="lg"><img src="/assets/logos/{k}.png" alt="{n} logo" loading="lazy"></div><div class="lm"><h3>{n}</h3><p>{d}</p><div class="tags">{tg}</div></div><span class="go">{ARR}</span></a>'
 def cta(title='Let&rsquo;s build something <em>worth</em> clicking.'):
     return f'''<section class="dark big-cta"><div class="wrap">
 <span class="label">Start a project</span>
@@ -116,7 +119,7 @@ home = f'''
 <h1 class="rise d1" style="margin-top:28px">Websites that work<br>as hard <em>as you do.</em></h1>
 <div class="sub rise d2"><p>Nybblex designs and builds custom WordPress websites and fully managed Launchpad sites for small businesses and growing companies across the United States and United Kingdom.</p>
 <div class="cta">{btn("/contact/","Start a project")}<a class="btn line" href="/work/">View our work</a></div></div>
-<div class="show rise d3">{frame(P[0],True)}{frame(P[3],True)}</div>
+<div class="show rise d3">{frame(P[0],True)}{frame(PK["vintage-dreams"],True)}</div>
 </div>
 <div class="marq" aria-label="Clients"><div class="track">{marq}</div></div>
 <div class="wrap"><div class="facts">
@@ -128,14 +131,15 @@ home = f'''
 </section>
 
 <section class="sec"><div class="wrap">
-<div class="sec-head"><div><span class="label">Services</span><h2 style="margin-top:22px">Everything your <em>website needs.</em></h2></div><p>From a $99 per month Launchpad site to custom development and ongoing care. Every project starts with a written scope.</p></div>
-<div class="svc">
-<a href="/services/#ai"><span class="n">01</span><h3>Launchpad</h3><p>A professional website we build, host and manage for one monthly fee. Live in days.</p><span class="pr">$99<small>per month</small></span><span class="circ">{ARR}</span></a>
-<a href="/services/#wordpress"><span class="n">02</span><h3>WordPress Website</h3><p>Custom design in Elementor, built on your hosting and handed over. You own everything.</p><span class="pr">$1,000+<small>one-time</small></span><span class="circ">{ARR}</span></a>
-<a href="/services/#wordpress"><span class="n">03</span><h3>E-commerce</h3><p>WooCommerce stores with payments, products and integrations, scoped after a call.</p><span class="pr">$3,000+<small>quoted</small></span><span class="circ">{ARR}</span></a>
-<a href="/services/#custom"><span class="n">04</span><h3>Custom Development</h3><p>Custom themes, ACF, API integrations and custom plugins, built around your workflow.</p><span class="pr">TBD<small>after scoping</small></span><span class="circ">{ARR}</span></a>
-<a href="/services/#care"><span class="n">05</span><h3>Care &amp; Maintenance</h3><p>Monthly updates, backups and monitoring, plus hourly support for fixes.</p><span class="pr">$49<small>per month</small></span><span class="circ">{ARR}</span></a>
+<div class="sec-head"><div><span class="label">Services</span><h2 style="margin-top:22px">Four services. <em>One studio.</em></h2></div><p>Start with a website, extend it with custom features, and keep it healthy with ongoing care.</p></div>
+<div class="bento">
+<a class="bc dark b1" href="/services/#ai"><span class="chip">Managed website</span><h3>Launchpad</h3><p>A professional website we build, host and manage for one monthly fee. Live in days.</p><div class="bp">$99<small>/ month</small></div><span class="go">{ARR}</span></a>
+<a class="bc b2" href="/services/#wordpress"><span class="chip">WordPress build</span><h3>Custom WordPress websites</h3><p>Designed in Elementor, built on your hosting and handed over. You own everything.</p>
+<ul class="rows"><li><span>Starter</span><span>Up to 5 pages</span><b>$1,000</b></li><li><span>Business</span><span>Up to 10 pages</span><b>$1,800</b></li><li><span>E-commerce</span><span>WooCommerce store</span><b>$3,000+</b></li></ul><span class="go">{ARR}</span></a>
+<a class="bc b3" href="/services/#custom"><span class="chip">Custom development</span><h3>Built around your workflow</h3><p>Custom themes, ACF, API integrations and plugins.</p><div class="mini"><span>Custom themes</span><span>ACF</span><span>APIs</span><span>Plugins</span></div><div class="bp sm">Quoted<small>after scoping</small></div><span class="go">{ARR}</span></a>
+<a class="bc b4" href="/services/#care"><span class="chip">Care &amp; maintenance</span><h3>Keep it fast and safe</h3><p>Updates, backups and monitoring each month, plus hourly support.</p><div class="bp sm">$49<small>/ month</small></div><span class="go">{ARR}</span></a>
 </div>
+<p style="margin-top:26px"><a href="/services/" class="ulink">Compare all packages &rarr;</a></p>
 </div></section>
 
 <section class="dark sec"><div class="wrap">
@@ -246,12 +250,12 @@ work = f'''
 <h1 style="margin-top:28px">Websites we <em>designed and built.</em></h1>
 <p>Booking platforms, course businesses, migrations and brand sites. Each one links to the live site.</p>
 </div></section>
-<section class="dark" style="padding-bottom:130px"><div class="wrap">
-<div class="work-grid">{"".join(case(p,"wide" if i==0 else ("offset" if i%2==0 else "")) for i,p in enumerate(feat))}</div>
+<section class="dark sec" style="padding-top:110px"><div class="wrap">
+<div class="work-grid">{case(feat[0],"wide")}{case(feat[1])}{case(feat[2],"offset")}</div>
 </div></section>
-<section class="sec paper-work"><div class="wrap">
-<div class="sec-head"><div><span class="label">More projects</span><h2 style="margin-top:22px">Also <em>in the portfolio.</em></h2></div></div>
-<div class="work-grid" style="grid-template-columns:repeat(3,1fr)">{"".join(case(p,"",True) for p in more)}</div>
+<section class="sec"><div class="wrap">
+<div class="sec-head"><div><span class="label">More projects</span><h2 style="margin-top:22px">Also <em>in the portfolio.</em></h2></div><p>More sites designed and built by Nybblex.</p></div>
+<div class="lgrid">{"".join(logo_card(p) for p in more)}</div>
 </div></section>
 {cta('Want a site <em>like these?</em>')}
 '''

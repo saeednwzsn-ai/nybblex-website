@@ -275,3 +275,42 @@ footer{background:var(--ink);color:var(--mut-d);font-size:15px}
 @media(max-width:980px){.caps{grid-template-columns:1fr 1fr}.caps div,.caps div:not(:nth-child(3n+1)){padding:28px 24px 28px 0;border-left:0}.caps div:nth-child(2n){padding-left:24px;border-left:1px solid var(--c-line)}.tbd,.hourly{grid-template-columns:1fr;gap:26px;padding:34px}}
 @media(max-width:760px){.caps{grid-template-columns:1fr}.caps div:nth-child(2n){padding-left:0;border-left:0}}
 section[id]{scroll-margin-top:70px}
+/* bento services (home) */
+.bento{display:grid;grid-template-columns:repeat(12,1fr);gap:18px}
+.bc{position:relative;display:flex;flex-direction:column;background:var(--white);border:1px solid var(--line);border-radius:26px;padding:36px;min-height:300px;transition:transform .25s,box-shadow .25s}
+.bc:hover{transform:translateY(-4px);box-shadow:0 30px 60px -30px rgba(26,22,18,.25)}
+.bc.dark{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.b1{grid-column:span 5;min-height:440px}.b2{grid-column:span 7;min-height:440px}.b3{grid-column:span 7}.b4{grid-column:span 5}
+.bc h3{font-size:clamp(26px,2.6vw,36px);margin:18px 0 10px;max-width:16ch}
+.bc p{color:var(--mut);font-size:16.5px;max-width:40ch}
+.bc.dark p{color:#d8d1c6}
+.chip{align-self:flex-start;font-size:12.5px;letter-spacing:.05em;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:6px 14px;color:var(--mut)}
+.bc.dark .chip{border-color:var(--line-d);color:var(--mut-d)}
+.bp{margin-top:auto;padding-top:30px;font-size:clamp(64px,7vw,104px);font-weight:500;letter-spacing:-.05em;line-height:1}
+.bp small{font-size:17px;letter-spacing:0;font-weight:400;opacity:.6;margin-left:8px}
+.bp.sm{font-size:clamp(40px,4vw,56px)}
+.bc .go{position:absolute;top:30px;right:30px;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);transition:background .25s,transform .25s,border-color .25s}
+.bc.dark .go{border-color:var(--line-d)}
+.bc:hover .go{background:var(--acc);border-color:var(--acc);color:#fff;transform:rotate(-45deg)}
+.rows{list-style:none;margin:auto 0 0;padding:26px 0 0}
+.rows li{display:grid;grid-template-columns:1fr 1.2fr auto;gap:16px;align-items:baseline;padding:16px 0;border-top:1px solid var(--line);font-size:16px}
+.rows li span:nth-child(2){color:var(--mut);font-size:14.5px}
+.rows li b{font-weight:500;font-size:22px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.mini{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.mini span{font-size:13.5px;background:var(--paper);border-radius:999px;padding:7px 14px;color:var(--ink)}
+.ulink{font-weight:500;border-bottom:1px solid var(--acc);padding-bottom:3px}
+/* logo cards (work page) */
+.lgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.lcard{position:relative;display:grid;grid-template-columns:200px 1fr;gap:30px;align-items:center;background:var(--white);border:1px solid var(--line);border-radius:24px;padding:34px;transition:transform .25s,box-shadow .25s}
+.lcard:hover{transform:translateY(-4px);box-shadow:0 30px 60px -30px rgba(26,22,18,.25)}
+.lcard .lg{height:120px;display:grid;place-items:center;background:var(--paper);border-radius:16px;padding:18px}
+.lcard .lg img{max-height:70px;max-width:100%;width:auto;object-fit:contain;filter:grayscale(1);opacity:.85;transition:filter .3s,opacity .3s}
+.lcard:hover .lg img{filter:none;opacity:1}
+.lcard h3{font-size:24px;margin-bottom:8px;padding-right:44px}
+.lcard p{color:var(--mut);font-size:15.5px}
+.lcard .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.lcard .tags span{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:5px 12px;color:var(--mut)}
+.lcard .go{position:absolute;top:28px;right:28px;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);transition:background .25s,transform .25s}
+.lcard:hover .go{background:var(--acc);border-color:var(--acc);color:#fff;transform:rotate(-45deg)}
+@media(max-width:980px){.b1,.b2,.b3,.b4{grid-column:1/-1;min-height:0}.lgrid{grid-template-columns:1fr}.bp{padding-top:40px}}
+@media(max-width:560px){.lcard{grid-template-columns:1fr;gap:20px;padding:26px}.lcard .lg{height:100px}.bc{padding:28px}.rows li{grid-template-columns:1fr auto}.rows li span:nth-child(2){display:none}}
