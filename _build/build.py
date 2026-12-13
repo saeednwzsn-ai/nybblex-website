@@ -121,7 +121,6 @@ home = f'''
 <div class="cta">{btn("/contact/","Start a project")}<a class="btn line" href="/work/">View our work</a></div></div>
 <div class="show rise d3">{frame(P[0],True)}{frame(PK["vintage-dreams"],True)}</div>
 </div>
-<div class="marq" aria-label="Clients"><div class="track">{marq}</div></div>
 <div class="wrap"><div class="facts">
 <div><b>2013</b><span>Building websites since</span></div>
 <div><b>5 yrs</b><span>Longest client partnership</span></div>
@@ -157,6 +156,8 @@ home = f'''
 <div><span class="n">04</span><h3>Launch</h3><p>We go live, test on every device and stay on for support after launch.</p></div>
 </div>
 </div></section>
+
+<section class="trust"><div class="wrap"><span class="label">Trusted by</span></div><div class="marq" aria-label="Clients"><div class="track">{marq}</div></div></section>
 {cta()}
 '''
 ld_home = {"@context":"https://schema.org","@type":"ProfessionalService","name":"Nybblex","url":BASE+"/","logo":BASE+"/assets/apple-touch-icon.png","image":BASE+"/assets/og-image.png","email":"info@nybblex.com","description":"WordPress design and development and managed websites for small businesses and growing companies.","areaServed":[{"@type":"Country","name":"United States"},{"@type":"Country","name":"United Kingdom"}],"sameAs":[FB],"priceRange":"$99/month - $3,000+","makesOffer":[{"@type":"Offer","name":"Launchpad managed website","price":"99","priceCurrency":"USD","description":"Monthly subscription"},{"@type":"Offer","name":"WordPress Website Starter","price":"1000","priceCurrency":"USD"},{"@type":"Offer","name":"WordPress Website Business","price":"1800","priceCurrency":"USD"}]}
@@ -184,7 +185,7 @@ services = f'''
 <p>All prices are in US dollars. Packages have fixed prices. Custom work is quoted after scoping. Either way, you approve a written scope before we begin.</p>
 </div></section>
 
-<section class="dark" id="ai" style="padding-bottom:130px"><div class="wrap">
+<section class="dark" id="ai" style="padding:110px 0 130px"><div class="wrap">
 <div class="ai">
 <div><span class="label">01 &middot; Launchpad</span><div class="price">$99<small> / month</small></div><p style="font-size:18px;max-width:42ch;color:var(--c-soft)">For small businesses that need a professional website without managing it. We build it, host it and keep it running.</p><div style="margin-top:34px">{btn("/contact/","Get started")}</div></div>
 <ul><li>Up to 5 sections or pages</li><li>Contact form, WhatsApp button and Google Map</li><li>Mobile-friendly design</li><li>Hosting, domain connection and security updates</li><li>2 rounds of changes before launch</li><li>Ready in about 2 to 3 business days</li></ul>
@@ -255,7 +256,7 @@ work = f'''
 </div></section>
 <section class="sec"><div class="wrap">
 <div class="sec-head"><div><span class="label">More projects</span><h2 style="margin-top:22px">Also <em>in the portfolio.</em></h2></div><p>More sites designed and built by Nybblex.</p></div>
-<div class="lgrid">{"".join(logo_card(p) for p in more)}</div>
+<div class="work-grid" style="gap:70px 40px">{"".join(case(p,"",True) for p in more)}</div>
 </div></section>
 {cta('Want a site <em>like these?</em>')}
 '''
@@ -268,19 +269,38 @@ about = f'''
 <p>Nybblex is a web design and development studio registered in the United States, working with clients in the US and UK.</p>
 </div></section>
 <section class="sec"><div class="wrap prose">
-<div><span class="label">Our story</span></div>
+<div><span class="label">Who we are</span></div>
 <div class="txt">
-<p>Nybblex is led by Saeed Nawaz, a WordPress developer who has been building websites since 2013.</p>
-<p>We use WordPress and Elementor for custom work, and AI-assisted tools for Launchpad, our managed monthly websites. Both are built with the same care for speed, clarity and what the site has to do for the business.</p>
-<p>Several of our clients have stayed with us for years. Oxford Axe Throwing has worked with us for five years, and The Campus Agency site has been in service for four.</p>
+<p>Nybblex is a web design and development studio registered in the United States, building websites for businesses in the United States and United Kingdom.</p>
+<p>We design and build custom WordPress websites, bespoke functionality such as ACF content models and API integrations, and fully managed Launchpad sites. After launch, we keep sites fast and secure through monthly care plans.</p>
+<p>Our work covers booking platforms, course and content businesses, company websites and brand sites. For each one we start from the same question: what does the site need to do for the business? Bring in enquiries, take bookings, sell products or explain a service. Then we build to that goal.</p>
 </div>
 </div></section>
+
 <section class="sec" style="padding-top:0"><div class="wrap">
+<div class="sec-head"><div><span class="label">What we do</span><h2 style="margin-top:22px">Design, build, <em>look after.</em></h2></div><p>One studio for the whole life of a website, from the first sketch to the monthly updates.</p></div>
+<div class="steps" style="grid-template-columns:repeat(3,1fr)">
+<div><span class="n">01</span><h3>Design</h3><p>Clear layouts and brand-led design, drawn up before any code is written.</p></div>
+<div><span class="n">02</span><h3>Build</h3><p>WordPress builds, custom themes, ACF, API integrations and managed Launchpad sites.</p></div>
+<div><span class="n">03</span><h3>Look after</h3><p>Updates, backups, monitoring and hourly support, so the site stays fast and safe.</p></div>
+</div>
+</div></section>
+
+<section class="dark sec"><div class="wrap">
+<div class="sec-head"><div><span class="label">Long-term partners</span><h2 style="margin-top:22px">Clients who <em>stay with us.</em></h2></div><p>Websites are never really finished. These are two of the businesses we keep building with.</p></div>
+<div class="work-grid">
+<div><a class="case" href="https://oxfordaxethrowing.com/" target="_blank" rel="noopener">{frame(PK["oxford-axe"])}</a><div class="meta" style="display:block;margin-top:24px"><h3 style="font-size:28px">Oxford Axe Throwing</h3><p style="color:var(--c-mut);margin-top:10px;max-width:50ch">Five years of working together. We built their booking platform with real-time reservations, digital waivers, member pricing and Square payments, and have supported it ever since.</p></div></div>
+<div><a class="case" href="https://www.vintagedreams.co.uk/" target="_blank" rel="noopener">{frame(PK["vintage-dreams"])}</a><div class="meta" style="display:block;margin-top:24px"><h3 style="font-size:28px">Vintage Dreams</h3><p style="color:var(--c-mut);margin-top:10px;max-width:50ch">A wedding car hire company serving Essex and Suffolk. We designed and built their website from scratch on WordPress.</p></div></div>
+</div>
+<div style="margin-top:70px">{btn("/work/","See all projects","light")}</div>
+</div></section>
+
+<section class="sec"><div class="wrap">
 <div class="sec-head"><div><span class="label">How we work</span><h2 style="margin-top:22px">What you can <em>expect.</em></h2></div></div>
 <div class="vals">
 <div><h3>A written scope</h3><p>Pages, features, timeline and price agreed in writing before work starts.</p></div>
-<div><h3>A fixed price</h3><p>No hourly billing. Extra work is quoted and approved before it is done.</p></div>
-<div><h3>Direct access</h3><p>You talk to the person building your site, by email, WhatsApp or video call.</p></div>
+<div><h3>A fixed price</h3><p>No surprises. Extra work is quoted and approved before it is done.</p></div>
+<div><h3>Direct access</h3><p>You talk to the people building your site, by email, WhatsApp or video call.</p></div>
 <div><h3>Support after launch</h3><p>Every package includes support after go-live, with a care plan available after that.</p></div>
 </div>
 </div></section>
@@ -316,7 +336,7 @@ pages = [
  ("/","index.html","Nybblex | Web Design & WordPress Development for US & UK Businesses","Nybblex designs and builds WordPress websites and managed Launchpad sites for small businesses in the United States and United Kingdom. From $99 per month.",home,None,ld_home),
  ("/services/","services/index.html","Website Design Packages & Pricing | Nybblex","Launchpad managed websites at $99 per month and WordPress websites from $1,000. Compare Starter, Business and Custom e-commerce packages.",services,"/services/",ld_faq),
  ("/work/","work/index.html","Our Work: WordPress Websites & Web Projects | Nybblex","WordPress websites designed and built by Nybblex: booking platforms, course sites, migrations and business websites.",work,"/work/",None),
- ("/about/","about/index.html","About Nybblex | Web Design & WordPress Development Studio","Nybblex is a US-registered web design studio led by WordPress developer Saeed Nawaz, serving clients in the US and UK.",about,"/about/",None),
+ ("/about/","about/index.html","About Nybblex | Web Design & WordPress Development Studio","Nybblex is a US-registered web design and WordPress development studio. Custom websites, managed Launchpad sites and care plans for clients in the US and UK.",about,"/about/",None),
  ("/contact/","contact/index.html","Contact Nybblex | Request a Website Quote","Request a quote for a WordPress website or a Launchpad managed site. Email info@nybblex.com or message us on WhatsApp.",contact,"/contact/",None),
 ]
 for path,f,t,d,b,c,l in pages:

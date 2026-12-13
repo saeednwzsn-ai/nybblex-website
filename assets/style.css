@@ -326,3 +326,8 @@ section[id]{scroll-margin-top:70px}
 
 .marq img.inv{filter:invert(1) grayscale(1)}
 .marq img.inv:hover{filter:invert(1) hue-rotate(180deg);opacity:1}
+
+/* round 3 tweaks */
+.sec-head p{font-size:22px;line-height:1.5;color:var(--c-soft);justify-self:start;align-self:end;max-width:46ch}
+.trust{padding:30px 0 90px}
+.trust .marq{margin-top:26px}
