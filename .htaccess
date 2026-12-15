@@ -3,15 +3,17 @@ Options -Indexes -MultiViews
 DirectoryIndex index.html
 ServerSignature Off
 
-# Force HTTPS (works behind Cloudflare/proxy too)
+# HTTPS redirects are OFF until the SSL certificate for nybblex.com is installed.
+# After AutoSSL works, remove the leading "#" from the lines below and redeploy.
 <IfModule mod_rewrite.c>
 RewriteEngine On
-RewriteCond %{HTTPS} !=on
-RewriteCond %{HTTP:X-Forwarded-Proto} !=https
-RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
-# www -> non-www
-RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
-RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
+# RewriteCond %{REQUEST_URI} !^/\.well-known/
+# RewriteCond %{HTTPS} !=on
+# RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+# RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+# RewriteCond %{REQUEST_URI} !^/\.well-known/
+# RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+# RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
 # /index.html -> /
 RewriteCond %{THE_REQUEST} \s/+(.*/)?index\.html[\s?] [NC]
 RewriteRule ^ /%1 [L,R=301]
