@@ -1,6 +1,6 @@
 /* Site settings. */
 var NYBBLEX = {
-  bookingUrl: "https://calendar.app.google/qiFK3zfTt3oki4LY6",                 /* Calendly / Cal.com / Google booking link. Empty = goes to the contact form. */
+  bookingUrl: "https://calendly.com/saeed-nwz/15min",                 /* Calendly / Cal.com / Google booking link. Empty = goes to the contact form. */
   formEndpoint: "/contact.php",   /* handler on our own hosting */
   email: "info@nybblex.com"
 };
