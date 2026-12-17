@@ -7,11 +7,12 @@ PREVIEW = os.environ.get("NYBBLEX_PREVIEW","") == "1"       # preview builds are
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = "https://nybblex.com"
 FB = "https://www.facebook.com/nybblex/"
-NAV = [("/services/","Services"),("/work/","Work"),("/about/","About"),("/contact/","Contact")]
+NAV = [("/services/","Services"),("/work/","Work"),("/testimonials/","Testimonials"),("/about/","About"),("/contact/","Contact")]
 ARR = '<svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 13L13 1M13 1H4M13 1v9" stroke="currentColor" stroke-width="1.6"/></svg>'
 WA = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.3-.4.3-.4.7-1.4a.5.5 0 000-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.7 11.8 11.8 0 004.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 001.8-1.2 2.2 2.2 0 00.1-1.2c0-.1-.2-.2-.5-.3z"/></svg>'
 MARK = '<svg viewBox="0 0 44 44" aria-hidden="true"><rect class="bit" x="0" y="0" width="20" height="20" rx="4.5"/><rect class="bit" x="24" y="0" width="20" height="20" rx="4.5"/><rect class="bit" x="0" y="24" width="20" height="20" rx="4.5"/><rect class="lit" x="24" y="24" width="20" height="20" rx="10"/></svg>'
 LOGO = MARK + 'Nybblex'
+CAL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>'
 def btn(href, text, cls="", extra=""): return f'<a class="btn {cls}" href="{href}"{extra}>{text}<span class="arr">{ARR}</span></a>'
 
 ROBOTS = '<meta name="robots" content="noindex,nofollow">' if PREVIEW else '<meta name="robots" content="index,follow">'
@@ -61,12 +62,12 @@ def page(path, title, desc, body, cur=None, ld=None):
 <main>
 {body}
 </main>
-<a class="wa" data-wa href="/contact/" rel="noopener" aria-label="Chat on WhatsApp">{WA}<span>WhatsApp</span></a>
+<a class="wa" data-call href="/contact/?topic=call">{CAL}<span>Book a 15-min call</span></a>
 <footer><div class="wrap">
 <div class="ftop">
 <div><a class="logo" href="/" style="color:var(--paper)">{LOGO}</a><p style="margin-top:18px;max-width:34ch">Web design and development studio, registered in the United States. Serving clients in the US and UK.</p></div>
-<div><h4>Studio</h4><ul><li><a href="/services/">Services</a></li><li><a href="/work/">Work</a></li><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li></ul></div>
-<div><h4>Contact</h4><ul><li><a href="mailto:info@nybblex.com">info@nybblex.com</a></li><li><a data-wa href="/contact/">WhatsApp</a></li><li>Invoices via PayPal or Wise</li></ul></div>
+<div><h4>Studio</h4><ul><li><a href="/services/">Services</a></li><li><a href="/work/">Work</a></li><li><a href="/testimonials/">Testimonials</a></li><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li></ul></div>
+<div><h4>Contact</h4><ul><li><a href="mailto:info@nybblex.com">info@nybblex.com</a></li><li><a data-call href="/contact/?topic=call">Book a 15-min call</a></li><li>Invoices via PayPal or Wise</li></ul></div>
 <div><h4>Follow</h4><ul><li><a href="{FB}" rel="noopener" target="_blank">Facebook</a></li><!-- PLACEHOLDER: Instagram, YouTube --></ul></div>
 </div>
 <p class="wordmark" aria-hidden="true">Nybblex</p>
@@ -78,15 +79,19 @@ def page(path, title, desc, body, cur=None, ld=None):
 
 # projects: key, name, url, host, description, tags, featured
 P = [
+ ("laura-guckian","Laura Guckian","https://lauraguckian.com/","lauraguckian.com","Website for an award-winning motherhood coach and podcaster: her podcast, talks and ways to work with her.",["WordPress","Coaching","Podcast"],1),
+ ("healthy-busy-mom","Healthy Busy Mom","https://healthy-busy-mom.com/","healthy-busy-mom.com","Recipe website for a nurse practitioner and mom, with a recipe library and an email guide sign-up.",["WordPress","Recipes","Email sign-up"],1),
+ ("moon-mama","Moon Mama Doula","https://moonmamadoulaservices.com/","moonmamadoulaservices.com","Website for a birth and postpartum doula: services, gallery, blog and free consultation requests.",["WordPress","Service business"],1),
  ("oxford-axe","Oxford Axe Throwing","https://oxfordaxethrowing.com/","oxfordaxethrowing.com","Booking platform with real-time reservations, digital waivers, member pricing and Square payments. Supported for five years.",["WordPress","WooCommerce Bookings","Square"],1),
  ("guildhawk","Guildhawk","https://www.guildhawk.com/","guildhawk.com","Moved from another CMS to WordPress, with a refreshed design.",["Migration","WordPress"],1),
- ("nobody-told-me","Nobody Told Me","https://nobodytoldme.com/","nobodytoldme.com","Content site with a LearnDash course platform, Shopify sales and Zapier and Mailchimp automation.",["WordPress","LearnDash","Automation"],1),
+ ("nobody-told-me","Nobodytoldme","https://nobodytoldme.com/","nobodytoldme.com","Content site with a LearnDash course platform, Shopify sales and Zapier and Mailchimp automation.",["WordPress","LearnDash","Automation"],1),
  ("vintage-dreams","Vintage Dreams","https://www.vintagedreams.co.uk/","vintagedreams.co.uk","Wedding car hire website, designed and built from scratch.",["Design","WordPress"],0),
  ("akkordia","Akkordia","https://akkordia.ai/","akkordia.ai","Product website designed with Claude and published by Nybblex.",["AI-assisted design"],0),
  ("total-ff","Total Foundations & Frames","https://totalff.co.uk/","totalff.co.uk","Construction company website, designed and built from scratch.",["Design","WordPress"],0),
  ("rosemont","Rosemont Residences","https://rosemontresidences.com/","rosemontresidences.com","Residential website with property listings and enquiry forms, delivered on a tight timeline.",["WordPress","Divi"],0),
 ]
 PK = {p[0]:p for p in P}
+TOP = [PK[k] for k in ("oxford-axe","laura-guckian","healthy-busy-mom","moon-mama","guildhawk")]
 def frame(p, light=False):
     k,n,u,host = p[0],p[1],p[2],p[3]
     has = os.path.exists(os.path.join(ROOT,"assets","work",k+".jpg"))
@@ -107,64 +112,161 @@ def cta(title='Let&rsquo;s build something <em>worth</em> clicking.'):
     return f'''<section class="dark big-cta"><div class="wrap">
 <span class="label">Start a project</span>
 <h2 style="margin-top:26px">{title}</h2>
-<div class="row"><p>Tell us what you need. You get a written scope and a fixed price before any work begins.</p><div style="display:flex;gap:14px;flex-wrap:wrap">{btn("/contact/","Get a quote")}<a class="btn line" data-wa href="/contact/">WhatsApp us</a></div></div>
+<div class="row"><p>Tell us what you need. You get a written scope and a fixed price before any work begins.</p><div style="display:flex;gap:14px;flex-wrap:wrap">{btn("/contact/","Get a quote")}<a class="btn line" data-call href="/contact/?topic=call">Book a 15-min call</a></div></div>
 </div></section>'''
 
+# ---------------- TESTIMONIALS
+# Words are copied from the client videos. Do not edit them. TODO Saeed: confirm name spellings.
+T = [
+ ("sybonia","In that case, I&rsquo;m free. That is something that even money can&rsquo;t buy.","Rohit Seth","CEO, Sybonia &middot; Toronto"),
+ ("mosheq","They were extremely communicative, responsive and detail oriented.","Raj Manian","CEO, Mosheq Business Solutions"),
+ ("germany","They helped me build the platform and helped me to be where we are today.","Susanne Liedtke","Founder, Nobodytoldme &middot; Germany"),
+ ("myshoperon","In less than two weeks, she implemented everything I wanted for the site.","Catherine Chen","Founder &amp; CEO, MyShoperon"),
+]
+def voices():
+    c = "".join(f'''<figure class="vc">
+<div class="vc-video v-{k}" data-spot>
+<video controls playsinline preload="none" poster="/assets/video/{k}.jpg?v={V}" aria-label="Video testimonial from {n}"><source src="/assets/video/{k}.mp4" type="video/mp4"></video>
+<button type="button" class="spot-cover" aria-label="Play the video testimonial from {n}"><span class="vc-badge">{MARK}<b>Nybblex</b></span><span class="spot-play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></button>
+</div>
+<div class="vc-body"><blockquote>{q}</blockquote><figcaption><b>{n}</b><span>{r}</span></figcaption></div>
+</figure>''' for k,q,n,r in T)
+    return f'<section class="sec"><div class="wrap"><div class="vcs">{c}</div></div></section>'
+
+def spotlight():
+    k,q,n,r = T[0]
+    slides = "".join(f'<figure class="slide"><blockquote>&ldquo;{q}&rdquo;</blockquote><figcaption><img src="/assets/video/{k}.jpg?v={V}" alt="" width="52" height="52" loading="lazy"><span><b>{n}</b>{r}</span></figcaption></figure>' for k,q,n,r in T)
+    return f'''<section class="dark sec" id="client-story"><div class="wrap">
+<div class="sec-head"><div><span class="label">Client stories</span><h2 style="margin-top:22px">Clients who <em>come back.</em></h2></div><p>&ldquo;I have never seemed to go towards anybody else.&rdquo; Rohit Seth, on working with Rafia for eight to nine years.</p></div>
+<div class="spot">
+<div class="spot-video" data-spot>
+<video controls playsinline preload="none" poster="/assets/video/{k}.jpg?v={V}" aria-label="Video testimonial from {n}"><source src="/assets/video/{k}.mp4" type="video/mp4"></video>
+<button type="button" class="spot-cover" aria-label="Play the video testimonial from {n}">
+<span class="spot-logo">{MARK}<b>Nybblex</b></span>
+<span class="spot-play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+<span class="spot-name"><b>{n}</b>{r}</span>
+</button>
+</div>
+<div class="quotes" data-carousel aria-roledescription="carousel" aria-label="What clients say">
+<div class="slides">{slides}</div>
+<div class="c-nav" hidden><button type="button" data-prev aria-label="Previous quote">&larr;</button><div class="dots"></div><button type="button" data-next aria-label="Next quote">&rarr;</button></div>
+<p style="margin-top:34px">{btn("/testimonials/","Watch all testimonials","light")}</p>
+</div>
+</div>
+</div></section>'''
+
+# ---------------- AI
+AI = [
+ ("Website AI assistant","Answers common questions from your own content, day and night, and passes the lead to you."),
+ ("Booking and reminders","Online booking with automatic confirmations and reminders, so fewer people forget."),
+ ("Enquiry follow-up","Every form goes to your CRM or inbox with an automatic reply and a follow-up task."),
+ ("Email and review automation","Welcome emails, newsletters and review requests that run on their own."),
+]
+IND = [('Dental &amp; med spas', 'Appointment requests, reminders and the questions patients ask before they call.'), ('Home services', 'Quote requests answered and followed up while your team is out on the job.'), ('Coaches &amp; consultants', 'Discovery calls booked straight into your calendar, with the prep sent ahead.'), ('Entertainment venues', 'Party and event enquiries handled day and night, with deposits and details collected.'), ('Food &amp; content creators', 'Recipe questions, newsletter sign-ups and brand enquiries, sorted for you.'), ('Wellness &amp; birth services', 'Consultation requests and gentle follow-up that sounds like you.')]
+INDUSTRIES = ["Dental &amp; med spas","Home services","Coaches &amp; consultants","Entertainment venues","Food &amp; content creators","Wellness &amp; birth services"]
+LOG = [
+ ("Tue 9:41 pm","A visitor asks if Saturday is free. The assistant answers from your own content.","Website AI assistant"),
+ ("Tue 9:42 pm","Booking added to your calendar. The customer gets a confirmation.","Booking and reminders"),
+ ("Tue 9:42 pm","You get a text: &ldquo;New booking, Saturday 2:30.&rdquo; Details saved to your CRM.","Enquiry follow-up"),
+ ("Fri 5:00 pm","A reminder goes out, so fewer people forget.","Booking and reminders"),
+ ("Sat 4:15 pm","A thank-you email and a review request, sent automatically.","Email and review automation"),
+]
+def ai_section(full=False):
+    caps = "".join(f'<div><dt>{t}</dt><dd>{d}</dd></div>' for t,d in AI)
+    rows = "".join(f'<div class="lr" style="--i:{i}"><time>{t}</time><p>{x}</p><span class="lt">{g}</span></div>' for i,(t,x,g) in enumerate(LOG))
+    cells = "".join(f'<div class="ic"><h4>{n}</h4><p>{d}</p></div>' for n,d in IND)
+    more = btn("/contact/?topic=call","Book a 15-min call") if full else btn("/services/#automation","See AI &amp; automation")
+    return f'''<section class="dark sec ai2"{' id="automation"' if full else ""}><div class="wrap">
+<div class="sec-head"><div><span class="label">AI &amp; automation</span><h2 style="margin-top:22px">Let your website <em>do the follow-up.</em></h2></div><p>Small, focused assistants connected to the tools you already use. This is one enquiry, handled from first question to review request.</p></div>
+<div class="ai-grid">
+<dl class="acap">{caps}</dl>
+<div class="log"><div class="log-top"><b>One enquiry, start to finish</b><span>Example</span></div>{rows}</div>
+</div>
+<div class="ai-ind">
+<div class="ai-ind-h"><p class="ai-for">Who it is for</p><h3>Built for businesses that live on <em>enquiries and bookings.</em></h3></div>
+<div class="igrid">{cells}</div>
+</div>
+<div class="ai-cta"><div class="ai-price">From <b>$500</b><small>setup, quoted after a short call</small></div>{more}</div>
+</div></section>'''
+
+DEMO = '''<div class="demo" data-demo>
+<div class="demo-top"><i></i><b>Front desk assistant</b><span>Demo</span></div>
+<div class="demo-log" aria-live="off">
+<p class="u">Hi, do you have anything on Saturday for a cleaning?</p>
+<p class="b">Yes. Saturday has 10:00 and 2:30 open. Which one suits you?</p>
+<p class="u">2:30 please.</p>
+<p class="b">Done. Can I take your name and mobile number for the reminder?</p>
+<p class="s">&#10003; Booking added &middot; reminder scheduled &middot; team notified</p>
+</div>
+<p class="demo-foot">Scripted example of an assistant we can build for your business.</p>
+</div>'''
+
 # ---------------- HOME
-def mlogo(p): return f'<span><img{" class=inv" if p[0]=="nobody-told-me" else ""} src="/assets/logos/{p[0]}.png?v={V}" alt="{p[1]}" height="44" loading="lazy"></span>'
+def mlogo(p): return f'<span><img{" class=inv" if p[0]=="nobody-told-me" else ""} src="/assets/logos/{p[0]}.{"svg" if p[0]=="laura-guckian" else "png"}?v={V}" alt="{p[1]}" height="44" loading="lazy"></span>'
 marq = "".join(mlogo(p) for p in P*2)
 home = f'''
 <section class="hero"><div class="wrap">
-<span class="label rise">Web design &amp; development studio</span>
-<h1 class="rise d1" style="margin-top:28px">Websites that work<br>as hard <em>as you do.</em></h1>
-<div class="sub rise d2"><p>Nybblex designs and builds custom WordPress websites and fully managed Launchpad sites for small businesses and growing companies across the United States and United Kingdom.</p>
-<div class="cta">{btn("/contact/","Start a project")}<a class="btn line" href="/work/">View our work</a></div></div>
-<div class="show rise d3">{frame(P[0],True)}{frame(PK["vintage-dreams"],True)}</div>
+<div class="hero-grid">
+<div>
+<span class="label rise">US-registered web &amp; automation studio</span>
+<h1 class="rise d1" style="margin-top:28px">Websites that work <br>as hard <em>as you do.</em></h1>
+<p class="rise d2 lead">We design websites and add AI assistants and automations that answer enquiries, take bookings and follow up, for small and growing businesses in the United States.</p>
+<div class="cta rise d3">{btn("/contact/?topic=call","Book a 15-min call")}<a class="btn line" href="/work/">View our work</a></div>
 </div>
-<div class="wrap"><div class="facts">
-<div><b>2013</b><span>Building websites since</span></div>
-<div><b>5 yrs</b><span>Longest client partnership</span></div>
-<div><b>US &amp; UK</b><span>Where our clients are</span></div>
-<div><b>$99/mo</b><span>Managed websites from</span></div>
-</div></div>
+<div class="rise d3">{DEMO}</div>
+</div>
+</div>
 </section>
 
-<section class="sec"><div class="wrap">
-<div class="sec-head"><div><span class="label">Services</span><h2 style="margin-top:22px">Four services. <em>One studio.</em></h2></div><p>Start with a website, extend it with custom features, and keep it healthy with ongoing care.</p></div>
-<div class="bento">
-<a class="bc dark b1" href="/services/#ai"><span class="chip">Managed website</span><h3>Launchpad</h3><p>A professional website we build, host and manage for one monthly fee. Live in days.</p><div class="bp">$99<small>/ month</small></div><span class="go">{ARR}</span></a>
-<a class="bc b2" href="/services/#wordpress"><span class="chip">WordPress build</span><h3>Custom WordPress websites</h3><p>Designed in Elementor, built on your hosting and handed over. You own everything.</p>
-<ul class="rows"><li><span>Starter</span><span>Up to 5 pages</span><b>$1,000</b></li><li><span>Business</span><span>Up to 10 pages</span><b>$1,800</b></li><li><span>E-commerce</span><span>WooCommerce store</span><b>$3,000+</b></li></ul><span class="go">{ARR}</span></a>
-<a class="bc b3" href="/services/#custom"><span class="chip">Custom development</span><h3>Built around your workflow</h3><p>Custom themes, ACF, API integrations and plugins.</p><div class="mini"><span>Custom themes</span><span>ACF</span><span>APIs</span><span>Plugins</span></div><div class="bp sm">Quoted<small>after scoping</small></div><span class="go">{ARR}</span></a>
-<a class="bc b4" href="/services/#care"><span class="chip">Care &amp; maintenance</span><h3>Keep it fast and safe</h3><p>Updates, backups and monitoring each month, plus hourly support.</p><div class="bp sm">$49<small>/ month</small></div><span class="go">{ARR}</span></a>
+<section class="band"><div class="wrap">
+<p class="band-t">WordPress since <em>2013.</em> A US-registered studio. <em>Clients who stay</em> for years.</p>
+<div class="band-c">
+<div><b>Written, fixed quotes</b><span>Scope and price in writing before any work begins.</span></div>
+<div><b>Yours to keep</b><span>WordPress builds run on your hosting, in your name.</span></div>
+<div><b>Managed from $99/month</b><span>Launchpad: we build, host and look after it.</span></div>
 </div>
-<p style="margin-top:26px"><a href="/services/" class="ulink">Compare all packages &rarr;</a></p>
 </div></section>
 
-<section class="dark sec"><div class="wrap">
-<div class="sec-head"><div><span class="label">Selected work</span><h2 style="margin-top:22px">Real sites. <em>Real clients.</em></h2></div><p>Booking platforms, course businesses, migrations and brand sites, live and in use today.</p></div>
-<div class="work-grid">{case(P[0],"wide")}{case(P[1])}{case(P[2],"offset")}</div>
-<div style="margin-top:80px;text-align:center">{btn("/work/","See all projects","light")}</div>
+
+<section class="sec"><div class="wrap sx-wrap">
+<div class="sx-intro"><span class="label">Services</span><h2 style="margin-top:22px">One studio, <em>from first page to follow-up.</em></h2><p>Start with a website, add an assistant that answers and books, and let us keep it all healthy.</p><p style="margin-top:26px"><a href="/services/" class="ulink">Compare all packages <span class="ar">&rarr;</span></a></p></div>
+<div class="sx">
+<a href="/services/#launchpad"><span class="n">01</span><div><h3>Launchpad</h3><p>A professional website we build, host and manage for one monthly fee. Live in days.</p></div><div class="pr">$99<small>per month</small></div><span class="go">{ARR}</span></a>
+<a href="/services/#wordpress"><span class="n">02</span><div><h3>Custom WordPress websites</h3><p>Designed around your business, built on your hosting and handed over to you.</p><div class="mini"><span>Starter $1,000</span><span>Business $1,800</span><span>E-commerce $3,000+</span></div></div><div class="pr">$1,000<small>and up</small></div><span class="go">{ARR}</span></a>
+<a href="/services/#automation" class="new"><span class="n">03</span><div><h3>AI assistants &amp; automation <span class="tag-new">New</span></h3><p>An assistant that answers questions, takes bookings and follows up on every enquiry.</p></div><div class="pr">$500<small>setup, from</small></div><span class="go">{ARR}</span></a>
+<a href="/services/#custom"><span class="n">04</span><div><h3>Custom development</h3><p>Custom themes, ACF, API integrations and plugins, built around your workflow.</p></div><div class="pr sm">Quoted<small>after scoping</small></div><span class="go">{ARR}</span></a>
+<a href="/services/#care"><span class="n">05</span><div><h3>Care &amp; maintenance</h3><p>Updates, backups and monitoring each month, plus hourly support at $50.</p></div><div class="pr">$49<small>per month</small></div><span class="go">{ARR}</span></a>
+</div>
 </div></section>
 
-<section class="sec"><div class="wrap">
+{ai_section()}
+
+<section class="sec paper-work"><div class="wrap">
+<div class="sec-head"><div><span class="label">Selected work</span><h2 style="margin-top:22px">Real sites. <em>Real clients.</em></h2></div><p>Coaches, food creators, service businesses and booking platforms, live and in use today.</p></div>
+<div class="work-grid stag">{"".join(case(p) for p in TOP[1:4])}{case(PK["oxford-axe"])}</div>
+<div style="margin-top:clamp(48px,6vw,80px);text-align:center">{btn("/work/","See all projects")}</div>
+</div></section>
+
+<section class="sec tint"><div class="wrap">
 <div class="sec-head"><div><span class="label">Process</span><h2 style="margin-top:22px">Clear from <em>day one.</em></h2></div><p>You always know what is being built, what it costs and when it will be ready.</p></div>
-<div class="steps">
-<div><span class="n">01</span><h3>Understand</h3><p>A short call about your business, your customers and what the site must do.</p></div>
-<div><span class="n">02</span><h3>Plan</h3><p>A written scope, timeline and fixed price, before any work begins.</p></div>
-<div><span class="n">03</span><h3>Build</h3><p>Design and development with set review rounds, so you approve every step.</p></div>
-<div><span class="n">04</span><h3>Launch</h3><p>We go live, test on every device and stay on for support after launch.</p></div>
+<div class="flow">
+<div class="fs" style="--i:0"><div class="bar"><i></i></div><div class="fs-top"><span class="n">01</span><span class="pill">15-minute call</span></div><h3>Understand</h3><p>A short call about your business, your customers and what the site must do.</p><div class="get"><small>You get</small><span>A clear brief of what you need</span></div></div><div class="fs" style="--i:1"><div class="bar"><i></i></div><div class="fs-top"><span class="n">02</span><span class="pill">Fixed price</span></div><h3>Plan</h3><p>A written scope, timeline and fixed price, before any work begins.</p><div class="get"><small>You get</small><span>Scope, timeline and price in writing</span></div></div><div class="fs" style="--i:2"><div class="bar"><i></i></div><div class="fs-top"><span class="n">03</span><span class="pill">You approve</span></div><h3>Build</h3><p>Design and development with set review rounds, so you approve every step.</p><div class="get"><small>You get</small><span>Preview links at every review round</span></div></div><div class="fs last" style="--i:3"><div class="bar"><i></i></div><div class="fs-top"><span class="n">04</span><span class="pill">Support after</span></div><h3>Launch</h3><p>We go live, test on every device and stay on for support after launch.</p><div class="get"><small>You get</small><span>A live, tested site and a person to call</span></div></div>
 </div>
 </div></section>
 
-<section class="trust"><div class="wrap"><span class="label">Trusted by</span></div><div class="marq" aria-label="Clients"><div class="track">{marq}</div></div></section>
+{spotlight()}
+
+<section class="sec trust2"><div class="wrap">
+<div class="sec-head"><div><span class="label">Trusted by</span><h2 style="margin-top:22px">Ten businesses, <em>one standard.</em></h2></div><p>Creators, coaches, venues and platforms, from one-page sites to booking systems.</p></div>
+<div class="tgrid">{"".join(mlogo(p) for p in P)}</div>
+</div></section>
 {cta()}
 '''
 ld_home = {"@context":"https://schema.org","@type":"ProfessionalService","name":"Nybblex","url":BASE+"/","logo":BASE+"/assets/apple-touch-icon.png","image":BASE+"/assets/og-image.png","email":"info@nybblex.com","description":"WordPress design and development and managed websites for small businesses and growing companies.","areaServed":[{"@type":"Country","name":"United States"},{"@type":"Country","name":"United Kingdom"}],"sameAs":[FB],"priceRange":"$99/month - $3,000+","makesOffer":[{"@type":"Offer","name":"Launchpad managed website","price":"99","priceCurrency":"USD","description":"Monthly subscription"},{"@type":"Offer","name":"WordPress Website Starter","price":"1000","priceCurrency":"USD"},{"@type":"Offer","name":"WordPress Website Business","price":"1800","priceCurrency":"USD"}]}
 
 # ---------------- SERVICES
 faq = [
- ("What is included in Launchpad?","Up to 5 sections or pages, a contact form, a WhatsApp button, a Google Map, mobile-friendly design, hosting, domain connection and security updates. Two rounds of changes are included before launch. Later changes are billed at the hourly support rate. Delivery is about 2 to 3 business days after we receive your content."),
+ ("What is included in Launchpad?","Up to 5 sections or pages, a contact form, a click-to-call button, a Google Map, mobile-friendly design, hosting, domain connection and security updates. Two rounds of changes are included before launch. Later changes are billed at the hourly support rate. Delivery is about 2 to 3 business days after we receive your content."),
  ("How does the Launchpad subscription work?","Launchpad is $99 per month, billed monthly in advance. There is no contract and no yearly renewal. To cancel, give us one month of notice. After the notice period the site goes offline, and your content stays available for export for 30 days."),
  ("Who owns the website?","Launchpad: you own your content and domain, and we host the site while your subscription is active. You can request an export of your content at any time. WordPress site: you own the site, and we hand everything over at the end of the project."),
  ("What if I need more pages or changes?","Extra pages and changes beyond the included rounds are quoted before we start. A booking add-on is also available."),
@@ -185,18 +287,21 @@ services = f'''
 <p>All prices are in US dollars. Packages have fixed prices. Custom work is quoted after scoping. Either way, you approve a written scope before we begin.</p>
 </div></section>
 
-<section class="dark" id="ai" style="padding:110px 0 130px"><div class="wrap">
+<div class="tabs-bar"><div class="wrap"><div class="tabs" role="tablist" aria-label="Services"><button role="tab" data-tab="websites">Websites</button><button role="tab" data-tab="ai">AI &amp; automation</button><button role="tab" data-tab="care">Care &amp; support</button></div></div></div>
+
+<div data-panel="websites">
+<section class="dark" id="launchpad" style="padding:110px 0 130px"><div class="wrap">
 <div class="ai">
 <div><span class="label">01 &middot; Launchpad</span><div class="price">$99<small> / month</small></div><p style="font-size:18px;max-width:42ch;color:var(--c-soft)">For small businesses that need a professional website without managing it. We build it, host it and keep it running.</p><div style="margin-top:34px">{btn("/contact/","Get started")}</div></div>
-<ul><li>Up to 5 sections or pages</li><li>Contact form, WhatsApp button and Google Map</li><li>Mobile-friendly design</li><li>Hosting, domain connection and security updates</li><li>2 rounds of changes before launch</li><li>Ready in about 2 to 3 business days</li></ul>
+<ul><li>Up to 5 sections or pages</li><li>Contact form, click-to-call button and Google Map</li><li>Mobile-friendly design</li><li>Hosting, domain connection and security updates</li><li>2 rounds of changes before launch</li><li>Ready in about 2 to 3 business days</li></ul>
 </div>
 <p class="mut" style="margin-top:20px;font-size:15px">Add-ons: booking, extra pages (quoted). Domain registration at cost.</p>
 </div></section>
 
 <section class="sec" id="wordpress"><div class="wrap">
-<div class="sec-head"><div><span class="label">02 &middot; WordPress websites</span><h2 style="margin-top:22px">Built on your hosting. <em>Owned by you.</em></h2></div><p>Custom design in Elementor, handed over when it is done. Projects start at $1,000.</p></div>
+<div class="sec-head"><div><span class="label">02 &middot; WordPress websites</span><h2 style="margin-top:22px">Built on your hosting. <em>Owned by you.</em></h2></div><p>Custom design, handed over when it is done. Projects start at $1,000.</p></div>
 <div class="tiers">
-{tier("Starter","$1,000","one-time","A polished site from a premium template, adapted to your brand.",[("Pages","Up to 5"),("Design","Premium template"),("Includes","Forms, WhatsApp, basic SEO"),("Revisions","2 rounds"),("Support","14 days"),("Delivery","10 to 14 days")])}
+{tier("Starter","$1,000","one-time","A polished site from a premium template, adapted to your brand.",[("Pages","Up to 5"),("Design","Premium template"),("Includes","Forms, call button, basic SEO"),("Revisions","2 rounds"),("Support","14 days"),("Delivery","10 to 14 days")])}
 {tier("Business","$1,800","one-time","Custom design with booking, blog and performance work built in.",[("Pages","Up to 10"),("Design","Custom, your brand"),("Includes","Booking, blog, speed, Analytics"),("Revisions","3 rounds"),("Support","30 days"),("Delivery","3 to 4 weeks")],True)}
 {tier("Custom / E-commerce","$3,000+","quoted","Fully custom builds and WooCommerce stores, scoped after a call.",[("Pages","Scoped"),("Design","Fully custom"),("Includes","WooCommerce, payments, integrations"),("Revisions","Agreed in scope"),("Support","60 days"),("Delivery","4 to 8 weeks")])}
 </div>
@@ -205,7 +310,7 @@ services = f'''
 
 
 <section class="dark sec" id="custom"><div class="wrap">
-<div class="sec-head"><div><span class="label">03 &middot; Custom WordPress development</span><h2 style="margin-top:22px">Built around <em>your workflow.</em></h2></div><p>When a template or page builder is not enough. Custom themes, structured content and integrations with the tools your business already uses.</p></div>
+<div class="sec-head"><div><span class="label">03 &middot; Custom development</span><h2 style="margin-top:22px">Built around <em>your workflow.</em></h2></div><p>When a template or page builder is not enough. Custom themes, structured content and integrations with the tools your business already uses.</p></div>
 <div class="caps">
 <div><span class="n">a</span><h3>Custom theme development</h3><p>A theme built for your design and content, lean and fast, without page-builder bloat.</p></div>
 <div><span class="n">b</span><h3>ACF content models</h3><p>Advanced Custom Fields and custom post types, so your team edits structured content safely.</p></div>
@@ -221,6 +326,11 @@ services = f'''
 </div>
 </div></section>
 
+</div>
+
+<div data-panel="ai">{ai_section(True)}</div>
+
+<div data-panel="care">
 <section class="sec" id="care"><div class="wrap">
 <div class="sec-head"><div><span class="label">04 &middot; Care &amp; maintenance</span><h2 style="margin-top:22px">Keep your site <em>fast and safe.</em></h2></div><p>Monthly plans for updates, backups and monitoring. Hourly support on top for fixes and changes.</p></div>
 <div class="tiers">
@@ -235,7 +345,9 @@ services = f'''
 </div>
 </div></section>
 
-<section class="sec" style="padding-top:0"><div class="wrap faq">
+</div>
+
+<section class="sec"><div class="wrap faq">
 <div><span class="label">FAQ</span><h2 style="margin-top:22px">Questions, <em>answered.</em></h2></div>
 <div>{"".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q,a in faq)}</div>
 </div></section>
@@ -244,15 +356,15 @@ services = f'''
 ld_faq = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in faq if "[" not in a]}
 
 # ---------------- WORK
-feat = [p for p in P if p[6]]; more = [p for p in P if not p[6]]
+feat = TOP; more = [p for p in P if p not in TOP]
 work = f'''
 <section class="page-hero"><div class="wrap">
 <span class="label">Our work</span>
 <h1 style="margin-top:28px">Websites we <em>designed and built.</em></h1>
-<p>Booking platforms, course businesses, migrations and brand sites. Each one links to the live site.</p>
+<p>Booking platforms, coaching and creator sites, service businesses and migrations. Each one links to the live site.</p>
 </div></section>
 <section class="dark sec" style="padding-top:110px"><div class="wrap">
-<div class="work-grid">{case(feat[0],"wide")}{case(feat[1])}{case(feat[2],"offset")}</div>
+<div class="work-grid">{case(feat[0],"wide")}{"".join(case(p) for p in feat[1:])}</div>
 </div></section>
 <section class="sec"><div class="wrap">
 <div class="sec-head"><div><span class="label">More projects</span><h2 style="margin-top:22px">Also <em>in the portfolio.</em></h2></div><p>More sites designed and built by Nybblex.</p></div>
@@ -261,17 +373,28 @@ work = f'''
 {cta('Want a site <em>like these?</em>')}
 '''
 
+# ---------------- TESTIMONIALS PAGE
+testimonials = f'''
+<section class="page-hero t-hero"><div class="wrap">
+<div><span class="label">Testimonials</span>
+<h1 style="margin-top:28px">In their <em>own words.</em></h1></div>
+<p>Four clients on camera: a brand advisory in Toronto, a business solutions company, a health platform in Germany and an online shop founder. Press play to hear them.</p>
+</div></section>
+{voices()}
+{cta()}
+'''
+
 # ---------------- ABOUT
 about = f'''
 <section class="page-hero"><div class="wrap">
 <span class="label">About</span>
 <h1 style="margin-top:28px">Small studio. <em>Senior work.</em></h1>
-<p>Nybblex is a web design and development studio registered in the United States, working with clients in the US and UK.</p>
+<p>Nybblex is a web design and development studio registered in the United States, working with businesses in the US and UK.</p>
 </div></section>
 <section class="sec"><div class="wrap prose">
 <div><span class="label">Who we are</span></div>
 <div class="txt">
-<p>Nybblex is a web design and development studio registered in the United States, building websites for businesses in the United States and United Kingdom.</p>
+<p>We build websites and the automations behind them, and we stay on to look after them.</p>
 <p>We design and build custom WordPress websites, bespoke functionality such as ACF content models and API integrations, and fully managed Launchpad sites. After launch, we keep sites fast and secure through monthly care plans.</p>
 <p>Our work covers booking platforms, course and content businesses, company websites and brand sites. For each one we start from the same question: what does the site need to do for the business? Bring in enquiries, take bookings, sell products or explain a service. Then we build to that goal.</p>
 </div>
@@ -292,7 +415,7 @@ about = f'''
 <div><a class="case" href="https://oxfordaxethrowing.com/" target="_blank" rel="noopener">{frame(PK["oxford-axe"])}</a><div class="meta" style="display:block;margin-top:24px"><h3 style="font-size:28px">Oxford Axe Throwing</h3><p style="color:var(--c-mut);margin-top:10px;max-width:50ch">Five years of working together. We built their booking platform with real-time reservations, digital waivers, member pricing and Square payments, and have supported it ever since.</p></div></div>
 <div><a class="case" href="https://www.vintagedreams.co.uk/" target="_blank" rel="noopener">{frame(PK["vintage-dreams"])}</a><div class="meta" style="display:block;margin-top:24px"><h3 style="font-size:28px">Vintage Dreams</h3><p style="color:var(--c-mut);margin-top:10px;max-width:50ch">A wedding car hire company serving Essex and Suffolk. We designed and built their website from scratch on WordPress.</p></div></div>
 </div>
-<div style="margin-top:70px">{btn("/work/","See all projects","light")}</div>
+<div style="margin-top:70px">{btn("/work/","See all projects")}</div>
 </div></section>
 
 <section class="sec"><div class="wrap">
@@ -300,7 +423,7 @@ about = f'''
 <div class="vals">
 <div><h3>A written scope</h3><p>Pages, features, timeline and price agreed in writing before work starts.</p></div>
 <div><h3>A fixed price</h3><p>No surprises. Extra work is quoted and approved before it is done.</p></div>
-<div><h3>Direct access</h3><p>You talk to the people building your site, by email, WhatsApp or video call.</p></div>
+<div><h3>Direct access</h3><p>You talk to the people building your site, by email, phone or video call.</p></div>
 <div><h3>Support after launch</h3><p>Every package includes support after go-live, with a care plan available after that.</p></div>
 </div>
 </div></section>
@@ -316,28 +439,31 @@ contact = f'''
 <p>Send a few details and we will reply with next steps and a fixed quote.</p>
 <div class="direct">
 <a href="mailto:info@nybblex.com"><span><small>Email</small>info@nybblex.com</span><span class="go">{ARR}</span></a>
-<a data-wa href="/contact/"><span><small>WhatsApp</small>Message us directly</span><span class="go">{ARR}</span></a>
+<a data-call href="/contact/?topic=call"><span><small>15-minute call</small>Ask for a time</span><span class="go">{ARR}</span></a>
 </div>
 </div>
-<form data-quote>
+<form data-quote action="/contact.php" method="post">
 <div class="row2"><label for="f-name">Name<input id="f-name" name="name" required autocomplete="name"></label>
 <label for="f-email">Email<input id="f-email" name="email" type="email" required autocomplete="email"></label></div>
-<div class="row2"><label for="f-phone">Phone or WhatsApp<input id="f-phone" name="phone" type="tel" autocomplete="tel"></label>
+<div class="row2"><label for="f-phone">Phone<input id="f-phone" name="phone" type="tel" autocomplete="tel"></label>
 <label for="f-company">Company or current website<input id="f-company" name="company"></label></div>
-<label for="f-package">Interested in<select id="f-package" name="package"><option>Launchpad ($99 per month)</option><option>WordPress Starter ($1,000)</option><option>WordPress Business ($1,800)</option><option>Custom / E-commerce ($3,000+)</option><option>Custom development (ACF, API, plugins)</option><option>Care plan (monthly)</option><option>Hourly support / bug fix</option><option>Not sure yet</option></select></label>
+<label for="f-package">Interested in<select id="f-package" name="package"><option>Launchpad ($99 per month)</option><option>15-minute call</option><option>AI assistant / automation</option><option>WordPress Starter ($1,000)</option><option>WordPress Business ($1,800)</option><option>Custom / E-commerce ($3,000+)</option><option>Custom development (ACF, API, plugins)</option><option>Care plan (monthly)</option><option>Hourly support / bug fix</option><option>Not sure yet</option></select></label>
 <label for="f-msg">Project details<textarea id="f-msg" name="message" rows="4" required></textarea></label>
 <button class="btn" type="submit">Send request<span class="arr">{ARR}</span></button>
+<input class="hp" type="text" name="website2" tabindex="-1" autocomplete="off" aria-hidden="true">
 <p class="note">We only use your details to reply to this request.</p>
+<p class="status" role="status" hidden></p>
 </form>
 </div></section>
 '''
 
 pages = [
- ("/","index.html","Nybblex | Web Design & WordPress Development for US & UK Businesses","Nybblex designs and builds WordPress websites and managed Launchpad sites for small businesses in the United States and United Kingdom. From $99 per month.",home,None,ld_home),
+ ("/","index.html","Nybblex | Websites, AI Assistants & Automation for US Businesses","Nybblex designs websites and builds AI assistants and automations for small businesses in the United States. Managed websites from $99 per month.",home,None,ld_home),
  ("/services/","services/index.html","Website Design Packages & Pricing | Nybblex","Launchpad managed websites at $99 per month and WordPress websites from $1,000. Compare Starter, Business and Custom e-commerce packages.",services,"/services/",ld_faq),
  ("/work/","work/index.html","Our Work: WordPress Websites & Web Projects | Nybblex","WordPress websites designed and built by Nybblex: booking platforms, course sites, migrations and business websites.",work,"/work/",None),
+ ("/testimonials/","testimonials/index.html","Client Testimonials | Nybblex","Video testimonials from Nybblex clients about their website projects.",testimonials,"/testimonials/",None),
  ("/about/","about/index.html","About Nybblex | Web Design & WordPress Development Studio","Nybblex is a US-registered web design and WordPress development studio. Custom websites, managed Launchpad sites and care plans for clients in the US and UK.",about,"/about/",None),
- ("/contact/","contact/index.html","Contact Nybblex | Request a Website Quote","Request a quote for a WordPress website or a Launchpad managed site. Email info@nybblex.com or message us on WhatsApp.",contact,"/contact/",None),
+ ("/contact/","contact/index.html","Contact Nybblex | Request a Website Quote","Request a quote for a WordPress website or a Launchpad managed site. Email info@nybblex.com or book a 15-minute call.",contact,"/contact/",None),
 ]
 for path,f,t,d,b,c,l in pages:
     out=os.path.join(ROOT,f); os.makedirs(os.path.dirname(out),exist_ok=True)
