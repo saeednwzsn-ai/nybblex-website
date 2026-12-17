@@ -675,3 +675,10 @@ section[id]{scroll-margin-top:70px}
 @media(max-width:620px){.igrid{grid-template-columns:1fr}.ai-cta{padding:28px 24px}}
 .get{min-height:96px;align-content:start}
 .ulink{overflow:visible;padding-right:14px}.ulink::before,.ulink::after{width:calc(100% - 14px)}.ulink:hover::after{transform:scaleX(1)}
+
+/* ai page */
+.dark .fs{color:var(--ink)}
+.dark .igrid{margin-top:0}
+.terms{display:grid;grid-template-columns:repeat(2,1fr);gap:14px 30px}
+@media(max-width:760px){.terms{grid-template-columns:1fr}}
+.ai-hero{padding-bottom:var(--S)}

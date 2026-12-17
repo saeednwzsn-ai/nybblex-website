@@ -162,7 +162,7 @@ AI = [
  ("Enquiry follow-up","Every form goes to your CRM or inbox with an automatic reply and a follow-up task."),
  ("Email and review automation","Welcome emails, newsletters and review requests that run on their own."),
 ]
-IND = [('Dental &amp; med spas', 'Appointment requests, reminders and the questions patients ask before they call.'), ('Home services', 'Quote requests answered and followed up while your team is out on the job.'), ('Coaches &amp; consultants', 'Discovery calls booked straight into your calendar, with the prep sent ahead.'), ('Entertainment venues', 'Party and event enquiries handled day and night, with deposits and details collected.'), ('Food &amp; content creators', 'Recipe questions, newsletter sign-ups and brand enquiries, sorted for you.'), ('Wellness &amp; birth services', 'Consultation requests and gentle follow-up that sounds like you.')]
+IND = [('Dental &amp; med spas', 'Appointment requests, reminders and the questions patients ask before they call.'), ('Home services', 'Quote requests answered and followed up while your team is out on the job.'), ('Coaches &amp; consultants', 'Discovery calls booked straight into your calendar, with the prep sent ahead.'), ('Entertainment venues', 'Party and event enquiries handled day and night, with deposits and details collected.'), ('Food &amp; content creators', 'Recipe questions, newsletter sign-ups and brand enquiries, sorted for you.'), ('Wellness &amp; birth services', 'Consultation requests and follow-up in your own words.')]
 INDUSTRIES = ["Dental &amp; med spas","Home services","Coaches &amp; consultants","Entertainment venues","Food &amp; content creators","Wellness &amp; birth services"]
 LOG = [
  ("Tue 9:41 pm","A visitor asks if Saturday is free. The assistant answers from your own content.","Website AI assistant"),
@@ -175,7 +175,7 @@ def ai_section(full=False):
     caps = "".join(f'<div><dt>{t}</dt><dd>{d}</dd></div>' for t,d in AI)
     rows = "".join(f'<div class="lr" style="--i:{i}"><time>{t}</time><p>{x}</p><span class="lt">{g}</span></div>' for i,(t,x,g) in enumerate(LOG))
     cells = "".join(f'<div class="ic"><h4>{n}</h4><p>{d}</p></div>' for n,d in IND)
-    more = btn("/contact/?topic=call","Book a 15-min call") if full else btn("/services/#automation","See AI &amp; automation")
+    more = (btn("/contact/?topic=call","Book a 15-min call")+' <a class="ulink" href="/services/ai-automation/">Read the full page <span class="ar">&rarr;</span></a>') if full else btn("/services/ai-automation/","See AI &amp; automation")
     return f'''<section class="dark sec ai2"{' id="automation"' if full else ""}><div class="wrap">
 <div class="sec-head"><div><span class="label">AI &amp; automation</span><h2 style="margin-top:22px">Let your website <em>do the follow-up.</em></h2></div><p>Small, focused assistants connected to the tools you already use. This is one enquiry, handled from first question to review request.</p></div>
 <div class="ai-grid">
@@ -233,7 +233,7 @@ home = f'''
 <div class="sx">
 <a href="/services/#launchpad"><span class="n">01</span><div><h3>Launchpad</h3><p>A professional website we build, host and manage for one monthly fee. Live in days.</p></div><div class="pr">$99<small>per month</small></div><span class="go">{ARR}</span></a>
 <a href="/services/#wordpress"><span class="n">02</span><div><h3>Custom WordPress websites</h3><p>Designed around your business, built on your hosting and handed over to you.</p><div class="mini"><span>Starter $1,000</span><span>Business $1,800</span><span>E-commerce $3,000+</span></div></div><div class="pr">$1,000<small>and up</small></div><span class="go">{ARR}</span></a>
-<a href="/services/#automation" class="new"><span class="n">03</span><div><h3>AI assistants &amp; automation <span class="tag-new">New</span></h3><p>An assistant that answers questions, takes bookings and follows up on every enquiry.</p></div><div class="pr">$500<small>setup, from</small></div><span class="go">{ARR}</span></a>
+<a href="/services/ai-automation/" class="new"><span class="n">03</span><div><h3>AI assistants &amp; automation <span class="tag-new">New</span></h3><p>An assistant that answers questions, takes bookings and follows up on every enquiry.</p></div><div class="pr">$500<small>setup, from</small></div><span class="go">{ARR}</span></a>
 <a href="/services/#custom"><span class="n">04</span><div><h3>Custom development</h3><p>Custom themes, ACF, API integrations and plugins, built around your workflow.</p></div><div class="pr sm">Quoted<small>after scoping</small></div><span class="go">{ARR}</span></a>
 <a href="/services/#care"><span class="n">05</span><div><h3>Care &amp; maintenance</h3><p>Updates, backups and monitoring each month, plus hourly support at $50.</p></div><div class="pr">$49<small>per month</small></div><span class="go">{ARR}</span></a>
 </div>
@@ -457,9 +457,76 @@ contact = f'''
 </div></section>
 '''
 
+
+# ---------------- AI & AUTOMATION PAGE
+aiq = [
+ ("Will it sound like a robot to my customers?","It answers from content you approve, in your wording. It says when it passes a question to you. Customers can still call you or use the contact form."),
+ ("What happens when it does not know the answer?","It does not guess. It tells the visitor that you will reply, and it sends you the question by email or text."),
+ ("Can it book appointments on my calendar?","Yes. We connect it to your calendar or booking tool. Tell us which one you use on the call. It shows open times, books the slot and sends a confirmation and a reminder."),
+ ("How much does it cost?","Setup starts at $500. The price depends on the number of automations, the tools we connect and any custom connections. You get the price in writing before we start. Subscriptions to the tools you use, such as booking or email software, are billed to you by those tools."),
+ ("Do I need a new website for this?","No. We add it to your current website. We check your site on the call and tell you if anything has to change first."),
+ ("Who sees my customers' details?","The details go to the tools you choose: your inbox, your calendar or your CRM. We do not use your customers' details for anything else."),
+ ("How long does it take?","We put a date in the written scope before work starts. The date depends on how many automations you ask for and how fast you send us your content."),
+ ("What if I want to change it or stop later?","There is no contract for the setup. Changes after launch cost $50 per hour, quoted before we start. We open tool accounts in your name where the tool allows it, so you keep them if you stop."),
+]
+ld_ai = {"@context":"https://schema.org","@graph":[
+ {"@type":"Organization","@id":BASE+"/#org","name":"Nybblex","url":BASE+"/","logo":BASE+"/assets/apple-touch-icon.png","email":"info@nybblex.com","sameAs":[FB]},
+ {"@type":"Service","@id":BASE+"/services/ai-automation/#service","name":"AI assistants and automation for business websites","serviceType":"AI assistant and workflow automation","provider":{"@id":BASE+"/#org"},"areaServed":{"@type":"Country","name":"United States"},"description":"A website assistant that answers questions, online booking with reminders, enquiry follow-up and email and review automation, connected to the tools a business already uses.","offers":{"@type":"Offer","priceCurrency":"USD","priceSpecification":{"@type":"PriceSpecification","minPrice":500,"priceCurrency":"USD"},"description":"Setup from $500. Price agreed in writing before work starts."}},
+ {"@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in aiq]},
+]}
+_ic = "".join(f'<div class="ic"><h4>{n}</h4><p>{d}</p></div>' for n,d in IND)
+_wg = [("Website AI assistant","A chat box on your site. It answers questions from content you approve: prices, hours, services and locations. It passes the visitor to you when it cannot answer."),
+ ("Booking and reminders","Visitors pick a time on your calendar. They get a confirmation and a reminder. You get a notice for each booking."),
+ ("Enquiry follow-up","Every form goes to your inbox or CRM. The sender gets a reply at once. You get a task to follow up."),
+ ("Email and review automation","A welcome email after sign-up. A review request after a visit. A mailing list that updates itself.")]
+_wgh = "".join(f"<div><h3>{t}</h3><p>{d}</p></div>" for t,d in _wg)
+_steps = [("Book a 15-minute call","Tell us what customers ask and which tools you use."),("Get a written scope","Scope, price and date, in writing."),("We build and test","You test it with us before it goes live."),("Go live","We switch it on and hand over a short guide.")]
+_sh = "".join(f'<div class="fs{" last" if i==3 else ""}" style="--i:{i}"><div class="bar"><i></i></div><div class="fs-top"><span class="n">0{i+1}</span></div><h3>{t}</h3><p>{d}</p></div>' for i,(t,d) in enumerate(_steps))
+aipage = f'''
+<section class="page-hero t-hero ai-hero"><div class="wrap">
+<div><span class="label">AI &amp; automation</span>
+<h1 style="margin-top:28px">Assistants that answer, book and <em>follow up.</em></h1></div>
+<div><p>We build assistants and automations for business websites. They answer questions, book appointments and follow up on every enquiry.</p>
+<div class="cta" style="display:flex;gap:14px;flex-wrap:wrap;margin-top:30px">{btn("/contact/?topic=call","Book a 15-min call")}<a class="btn line" href="#price">See the price</a></div></div>
+</div></section>
+
+<section class="dark sec"><div class="wrap">
+<div class="sec-head"><div><span class="label">Who it is for</span><h2 style="margin-top:22px">Businesses that live on <em>enquiries and bookings.</em></h2></div><p>If customers ask the same questions every week and book by phone or form, this fits.</p></div>
+<div class="igrid reveal">{_ic}</div>
+<p class="mut" style="margin-top:34px;max-width:60ch">If you get a few enquiries a month, a contact form is enough. Start with the website first.</p>
+</div></section>
+
+<section class="sec"><div class="wrap">
+<div class="sec-head"><div><span class="label">What you get</span><h2 style="margin-top:22px">What we <em>set up.</em></h2></div><p>Each part works alone. Most clients start with one or two.</p></div>
+<div class="vals">{_wgh}</div>
+<div class="terms" style="margin-top:40px"><span>A written scope and fixed price before work starts</span><span>Connections to the tools you already use</span><span>A test run with you before launch</span><span>A short guide on how to change answers</span></div>
+</div></section>
+
+<section class="sec tint" id="price"><div class="wrap">
+<div class="sec-head"><div><span class="label">Price</span><h2 style="margin-top:22px">Setup from <em>$500.</em></h2></div><p>One setup fee, agreed in writing before work starts.</p></div>
+<div class="vals">
+<div><h3>What sets the price</h3><p>The number of automations. The tools we connect. Custom connections between tools. The amount of content the assistant needs.</p></div>
+<div><h3>What is billed separately</h3><p>Subscriptions to the tools you use, such as booking or email software, are billed to you by those tools. Changes after launch cost $50 per hour, quoted before we start.</p></div>
+</div>
+</div></section>
+
+<section class="dark sec"><div class="wrap">
+<div class="sec-head"><div><span class="label">How to start</span><h2 style="margin-top:22px">Four steps, <em>one call.</em></h2></div><p>The first step is a 15-minute call. There is no charge for it.</p></div>
+<div class="flow">{_sh}</div>
+<div style="margin-top:var(--H)">{btn("/contact/?topic=call","Book a 15-min call")}</div>
+</div></section>
+
+<section class="sec"><div class="wrap faq">
+<div><span class="label">FAQ</span><h2 style="margin-top:22px">Questions, <em>answered.</em></h2></div>
+<div>{"".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q,a in aiq)}</div>
+</div></section>
+{cta('Want an assistant for <em>your business?</em>')}
+'''
+
 pages = [
  ("/","index.html","Nybblex | Websites, AI Assistants & Automation for US Businesses","Nybblex designs websites and builds AI assistants and automations for small businesses in the United States. Managed websites from $99 per month.",home,None,ld_home),
  ("/services/","services/index.html","Website Design Packages & Pricing | Nybblex","Launchpad managed websites at $99 per month and WordPress websites from $1,000. Compare Starter, Business and Custom e-commerce packages.",services,"/services/",ld_faq),
+ ("/services/ai-automation/","services/ai-automation/index.html","AI Assistants & Automation for Business Websites | Nybblex","AI assistants, online booking, enquiry follow-up and email automation for business websites. Setup from $500, price agreed in writing before work starts.",aipage,"/services/",ld_ai),
  ("/work/","work/index.html","Our Work: WordPress Websites & Web Projects | Nybblex","WordPress websites designed and built by Nybblex: booking platforms, course sites, migrations and business websites.",work,"/work/",None),
  ("/testimonials/","testimonials/index.html","Client Testimonials | Nybblex","Video testimonials from Nybblex clients about their website projects.",testimonials,"/testimonials/",None),
  ("/about/","about/index.html","About Nybblex | Web Design & WordPress Development Studio","Nybblex is a US-registered web design and WordPress development studio. Custom websites, managed Launchpad sites and care plans for clients in the US and UK.",about,"/about/",None),
