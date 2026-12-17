@@ -1,11 +1,11 @@
 /* Site settings. */
 var NYBBLEX = {
-  bookingUrl: "",                 /* Calendly / Cal.com / Google booking link. Empty = goes to the contact form. */
+  bookingUrl: "https://calendar.app.google/qiFK3zfTt3oki4LY6",                 /* Calendly / Cal.com / Google booking link. Empty = goes to the contact form. */
   formEndpoint: "/contact.php",   /* handler on our own hosting */
   email: "info@nybblex.com"
 };
 var PFX=(document.querySelector('meta[name="nyb-prefix"]')||{}).content||"";
-if (NYBBLEX.bookingUrl) document.querySelectorAll("[data-call]").forEach(function(a){ a.href = NYBBLEX.bookingUrl; a.target = "_blank"; a.rel = "noopener"; });
+if (NYBBLEX.bookingUrl) document.querySelectorAll("[data-call],a[href*='topic=call']").forEach(function(a){ a.href = NYBBLEX.bookingUrl; a.target = "_blank"; a.rel = "noopener"; });
 var h=document.querySelector(".hdr");
 var wb=document.querySelector(".wa");function s(){h.classList.toggle("solid",window.scrollY>30);if(wb)wb.classList.toggle("on",window.scrollY>600)}s();window.addEventListener("scroll",s,{passive:true});
 var m=document.querySelector(".menu"),n=document.querySelector(".hdr nav");
