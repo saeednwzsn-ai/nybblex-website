@@ -57,7 +57,7 @@ def page(path, title, desc, body, cur=None, ld=None):
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<!-- PLACEHOLDER: Google Search Console verification meta tag goes here. -->
+<meta name="google-site-verification" content="-wuuyv5HeDWy05u6oCYPn5-8lo3luduQhhK8FMF88K0">
 <!-- PLACEHOLDER: Google Analytics 4 (gtag.js) snippet goes here. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
