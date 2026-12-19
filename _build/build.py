@@ -42,7 +42,7 @@ def page(path, title, desc, body, cur=None, ld=None):
 <link rel="canonical" href="{canon}">
 {robots}
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self' mailto:; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; form-action 'self' mailto:; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
 <meta name="nyb-prefix" content="{PREFIX}">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -58,7 +58,6 @@ def page(path, title, desc, body, cur=None, ld=None):
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="google-site-verification" content="-wuuyv5HeDWy05u6oCYPn5-8lo3luduQhhK8FMF88K0">
-<!-- PLACEHOLDER: Google Analytics 4 (gtag.js) snippet goes here. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
@@ -74,7 +73,7 @@ def page(path, title, desc, body, cur=None, ld=None):
 <main id="main" tabindex="-1">
 {body}
 </main>
-<div class="ck" role="region" aria-label="Cookie choice" hidden><p>We do not set tracking cookies today. If you accept, we may use analytics cookies to see how the site is used. <a href="/cookies/">Cookie policy</a></p><div><button type="button" data-ck="no">Decline</button><button type="button" data-ck="yes">Accept</button></div></div>
+<div class="ck" role="region" aria-label="Cookie choice" hidden><p>We would like to use Google Analytics cookies to see how the site is used. They load only if you accept. <a href="/cookies/">Cookie policy</a></p><div><button type="button" data-ck="no">Decline</button><button type="button" data-ck="yes">Accept</button></div></div>
 <a class="wa" data-call href="/contact/?topic=call">{CAL}<span>Book a 15-min call</span></a>
 <footer><div class="wrap">
 <div class="ftop">
@@ -547,7 +546,7 @@ privacy = legal("Privacy Policy", "This policy explains what Nybblex collects th
  ("collect","What we collect",'<ul><li><b>Contact form:</b> your name, email address and project details, and your phone number and company or website if you add them.</li><li><b>Email and calls:</b> what you send us, and the details you enter when you book a call.</li><li><b>Spam protection:</b> a scrambled (hashed) form of your IP address, used to limit repeated form messages.</li><li><b>Server logs:</b> our hosting provider may record technical details such as IP address, browser and pages requested.</li></ul>'),
  ("use","How we use it",'<p>We use your details to reply to you, prepare quotes, deliver the work you ask for, send invoices and protect the site from abuse. We do not sell your personal information and we do not share it for advertising.</p><p>Form messages are emailed to us. The website does not keep a database of them.</p>'),
  ("consent","Contact form consent",'<p>When you send the contact form, you agree that we may use the details in it to reply to your request. You can withdraw that agreement at any time by emailing us.</p>'),
- ("others","Services that receive data",'<ul><li><b>Calendly:</b> opens when you book a call, under its own privacy policy.</li><li><b>Google Fonts:</b> loads the fonts on this site, so Google receives your IP address and browser details.</li><li><b>Our hosting and email providers:</b> store and deliver the site and our messages.</li><li><b>PayPal and Wise:</b> process payments if you become a client.</li></ul><p>Some of these providers may process data outside your country.</p>'),
+ ("others","Services that receive data",'<ul><li><b>Calendly:</b> opens when you book a call, under its own privacy policy.</li><li><b>Google Analytics:</b> measures visits, only if you accept cookies.</li><li><b>Google Fonts:</b> loads the fonts on this site, so Google receives your IP address and browser details.</li><li><b>Our hosting and email providers:</b> store and deliver the site and our messages.</li><li><b>PayPal and Wise:</b> process payments if you become a client.</li></ul><p>Some of these providers may process data outside your country.</p>'),
  ("cookies","Cookies and analytics",'<p>See our <a href="/cookies/">Cookie Policy</a>.</p>'),
  ("keep","How long we keep it",'<p>We keep enquiries and client records for as long as we need them to reply, deliver work and meet legal or accounting duties. You can ask us to delete them sooner.</p>'),
  ("rights","Your choices and rights",'<p>Email ' + MAIL + ' to see, correct or delete the personal information we hold about you, or to object to how we use it.</p>'),
@@ -570,8 +569,8 @@ terms = legal("Terms and Conditions", "These terms apply to your use of nybblex.
 ])
 
 cookies = legal("Cookie Policy", "Cookies and similar storage are small pieces of information a website saves in your browser.", [
- ("now","What this site stores today",'<p>This site does not set advertising or analytics cookies today. It saves one item in your browser: your answer to the cookie banner, so we do not ask again.</p>'),
- ("analytics","Analytics",'<p>If we add analytics, it will load only if you choose Accept, and we will list it here.</p>'),
+ ("now","What this site stores today",'<p>The site saves your answer to the cookie banner in your browser, so we do not ask again. It does not use advertising cookies. Unless you accept, no analytics cookies are set.</p>'),
+ ("analytics","Analytics",'<p>If you choose Accept, we use Google Analytics to count visits and see which pages and buttons are used. It sets cookies named <code>_ga</code> and <code>_ga_*</code>, which can last up to two years, and sends Google details such as the pages viewed, device, browser and approximate location. If you choose Decline, it does not load.</p>'),
  ("other","Other services",'<p>Booking a call opens Calendly, which sets its own cookies under its own policy. Fonts load from Google Fonts.</p>'),
  ("change","Change your choice",'<p><button type="button" class="linkbtn" data-ck-open>Open cookie settings</button>. You can also delete stored data in your browser settings.</p>'),
 ])
