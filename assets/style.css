@@ -682,3 +682,44 @@ section[id]{scroll-margin-top:70px}
 .terms{display:grid;grid-template-columns:repeat(2,1fr);gap:14px 30px}
 @media(max-width:760px){.terms{grid-template-columns:1fr}}
 .ai-hero{padding-bottom:var(--S)}
+
+/* Readable orange: --acc stays for decoration; text on light and white-on-orange fills use a deeper shade (4.5:1). */
+:root{--acc-d:#c2410c;--acc-d-h:#a3360a;--acc-t:var(--acc-d)}
+.dark,footer{--acc-t:var(--acc)}
+.btn:not(.line):not(.light),.tier .tag,.tag-new,.demo-log .u,.chat-in button,.ctabs i.new,.dm-st.live,.dc .hi,::selection{background:var(--acc-d)}
+.btn:not(.line):not(.light):hover,.chat-in button:hover:not(:disabled){background:var(--acc-d-h)}
+.hero h1 em,.page-hero h1 em,.band-t em,.ai-ind-h h3 em,.steps .n,.caps .n,.tbd li::before,.sx a.new .n,.get small,.rs .when,.ulink .ar,.terms span::before{color:var(--acc-t)}
+
+/* skip link, legal pages, cookie banner */
+.skip{position:fixed;left:12px;top:-80px;z-index:100;background:var(--ink);color:var(--paper);padding:12px 18px;border-radius:10px}
+.skip:focus{top:12px}
+main:focus{outline:0}
+.legal{padding-bottom:110px}
+.doc{max-width:70ch}
+.doc h1{margin:24px 0 10px;font-size:clamp(40px,5vw,68px)}
+.doc h2{font-size:clamp(24px,2.4vw,30px);margin:48px 0 12px;scroll-margin-top:100px}
+.doc p,.doc li{margin:0 0 12px;color:var(--c-soft)}
+.doc ul{padding-left:20px;margin:0 0 12px}
+.doc a,.ck a,.note a{text-decoration:underline;text-underline-offset:3px}
+.doc .upd{color:var(--mut);font-size:14px;margin-bottom:28px}
+.linkbtn{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.fbot{flex-wrap:wrap;gap:12px}
+.flinks{display:flex;flex-wrap:wrap;gap:4px 18px}
+.flinks a,.flinks button{display:inline-block;padding:10px 0;text-decoration:none}
+.ck{position:fixed;left:16px;right:16px;bottom:16px;z-index:60;max-width:620px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:14px;background:var(--ink);color:var(--paper);border:1px solid var(--line-d);border-radius:18px;padding:18px 20px;box-shadow:0 24px 50px -20px rgba(0,0,0,.5)}
+.ck[hidden]{display:none}
+.ck p{flex:1 1 260px;font-size:14px;line-height:1.5}
+.ck div{display:flex;gap:10px}
+.ck button{min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--paper);background:transparent;color:var(--paper);font:600 14px var(--display);cursor:pointer}
+.ck button:hover{background:var(--paper);color:var(--ink)}
+.ck-open .wa{opacity:0;visibility:hidden}
+/* review fixes: header over dark sections, tap targets, small labels, shorter mobile page */
+.hdr.solid{background:rgba(243,240,234,.97)}
+.dots{gap:12px}.dots button{position:relative}.dots button::after{content:"";position:absolute;inset:-18px -6px}
+footer li a{display:inline-block;padding:8px 0}
+.get small,.tag-new{font-size:12px}
+@media(max-width:620px){
+  .igrid,.flow{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding-bottom:12px}
+  .igrid>.ic{flex:0 0 78%;scroll-snap-align:start;border:1px solid var(--line-d);border-radius:16px}
+  .flow>.fs{flex:0 0 82%;scroll-snap-align:start}
+}

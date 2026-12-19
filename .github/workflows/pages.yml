@@ -29,7 +29,7 @@ jobs:
       - name: Collect public files only
         run: |
           mkdir -p _out
-          cp -r index.html 404.html robots.txt sitemap.xml assets services testimonials work about contact _out/
+          cp -r index.html 404.html robots.txt sitemap.xml llms.txt assets services testimonials work about contact privacy terms cookies _out/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

@@ -23,7 +23,15 @@ def page(path, title, desc, body, cur=None, ld=None):
     AC = ' aria-current="page"'
     nav = "".join(f'<li><a href="{h}"{AC if h==cur else ""}>{t}</a></li>' for h,t in NAV)
     canon = BASE + path
-    ldj = f'<script type="application/ld+json">{json.dumps(ld)}</script>\n' if ld else ""
+    lds = [ld] if ld else []
+    if path not in ("/", "/404"):
+        trail, so_far = [("Home", "/")], "/"
+        for part in path.strip("/").split("/"):
+            so_far += part + "/"
+            trail.append(({"ai-automation": "AI assistants & automation"}.get(part, part.replace("-", " ").title()), so_far))
+        lds.append({"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":i,"name":n,"item":BASE+u} for i,(n,u) in enumerate(trail,1)]})
+    ldj = "".join(f'<script type="application/ld+json">{json.dumps(x)}</script>\n' for x in lds)
+    robots = '<meta name="robots" content="noindex,follow">' if path == "/404" else ROBOTS
     return f'''<!DOCTYPE html>
 <html lang="en-US">
 <head>
@@ -32,7 +40,7 @@ def page(path, title, desc, body, cur=None, ld=None):
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <link rel="canonical" href="{canon}">
-{ROBOTS}
+{robots}
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self' mailto:; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
 <meta name="nyb-prefix" content="{PREFIX}">
@@ -45,6 +53,9 @@ def page(path, title, desc, body, cur=None, ld=None):
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{canon}">
 <meta property="og:image" content="{BASE}/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <!-- PLACEHOLDER: Google Search Console verification meta tag goes here. -->
 <!-- PLACEHOLDER: Google Analytics 4 (gtag.js) snippet goes here. -->
@@ -54,14 +65,16 @@ def page(path, title, desc, body, cur=None, ld=None):
 <link rel="stylesheet" href="/assets/style.css?v={V}">
 {ldj}</head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="hdr"><div class="wrap">
 <a class="logo" href="/" aria-label="Nybblex home">{LOGO}</a>
-<nav aria-label="Main"><ul>{nav}<li>{btn("/contact/","Start a project")}</li></ul></nav>
+<nav aria-label="Main"><ul>{nav}<li>{btn("/contact/?topic=call","Book a 15-min call")}</li></ul></nav>
 <button class="menu" aria-expanded="false">Menu</button>
 </div></header>
-<main>
+<main id="main" tabindex="-1">
 {body}
 </main>
+<div class="ck" role="region" aria-label="Cookie choice" hidden><p>We do not set tracking cookies today. If you accept, we may use analytics cookies to see how the site is used. <a href="/cookies/">Cookie policy</a></p><div><button type="button" data-ck="no">Decline</button><button type="button" data-ck="yes">Accept</button></div></div>
 <a class="wa" data-call href="/contact/?topic=call">{CAL}<span>Book a 15-min call</span></a>
 <footer><div class="wrap">
 <div class="ftop">
@@ -71,7 +84,7 @@ def page(path, title, desc, body, cur=None, ld=None):
 <div><h4>Follow</h4><ul><li><a href="{FB}" rel="noopener" target="_blank">Facebook</a></li><!-- PLACEHOLDER: Instagram, YouTube --></ul></div>
 </div>
 <p class="wordmark" aria-hidden="true">Nybblex</p>
-<div class="fbot"><span>&copy; 2026 Nybblex. All rights reserved.</span><span>nybblex.com</span></div>
+<div class="fbot"><span>&copy; 2026 Nybblex. All rights reserved.</span><span class="flinks"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/terms/#refunds">Refund policy</a><a href="/cookies/">Cookies</a><button type="button" class="linkbtn" data-ck-open>Cookie settings</button></span></div>
 </div></footer>
 <script src="/assets/site.js?v={V}"></script>
 </body>
@@ -112,7 +125,7 @@ def cta(title='Let&rsquo;s build something <em>worth</em> clicking.'):
     return f'''<section class="dark big-cta"><div class="wrap">
 <span class="label">Start a project</span>
 <h2 style="margin-top:26px">{title}</h2>
-<div class="row"><p>Tell us what you need. You get a written scope and a fixed price before any work begins.</p><div style="display:flex;gap:14px;flex-wrap:wrap">{btn("/contact/","Get a quote")}<a class="btn line" data-call href="/contact/?topic=call">Book a 15-min call</a></div></div>
+<div class="row"><p>Tell us what you need. You get a written scope and a fixed price before any work begins.</p><div style="display:flex;gap:14px;flex-wrap:wrap">{btn("/contact/?topic=call","Book a 15-min call")}<a class="btn line" href="/contact/">Get a quote</a></div></div>
 </div></section>'''
 
 # ---------------- TESTIMONIALS
@@ -137,7 +150,7 @@ def spotlight():
     k,q,n,r = T[0]
     slides = "".join(f'<figure class="slide"><blockquote>&ldquo;{q}&rdquo;</blockquote><figcaption><img src="/assets/video/{k}.jpg?v={V}" alt="" width="52" height="52" loading="lazy"><span><b>{n}</b>{r}</span></figcaption></figure>' for k,q,n,r in T)
     return f'''<section class="dark sec" id="client-story"><div class="wrap">
-<div class="sec-head"><div><span class="label">Client stories</span><h2 style="margin-top:22px">Clients who <em>come back.</em></h2></div><p>&ldquo;I have never seemed to go towards anybody else.&rdquo; Rohit Seth, on working with Rafia for eight to nine years.</p></div>
+<div class="sec-head"><div><span class="label">Client stories</span><h2 style="margin-top:22px">Clients who <em>come back.</em></h2></div><p>&ldquo;I have never seemed to go towards anybody else.&rdquo; Rohit Seth, on working with Rafia, our lead developer, for eight to nine years.</p></div>
 <div class="spot">
 <div class="spot-video" data-spot>
 <video controls playsinline preload="none" poster="/assets/video/{k}.jpg?v={V}" aria-label="Video testimonial from {n}"><source src="/assets/video/{k}.mp4" type="video/mp4"></video>
@@ -262,7 +275,7 @@ home = f'''
 </div></section>
 {cta()}
 '''
-ld_home = {"@context":"https://schema.org","@type":"ProfessionalService","name":"Nybblex","url":BASE+"/","logo":BASE+"/assets/apple-touch-icon.png","image":BASE+"/assets/og-image.png","email":"info@nybblex.com","description":"WordPress design and development and managed websites for small businesses and growing companies.","areaServed":[{"@type":"Country","name":"United States"},{"@type":"Country","name":"United Kingdom"}],"sameAs":[FB],"priceRange":"$99/month - $3,000+","makesOffer":[{"@type":"Offer","name":"Launchpad managed website","price":"99","priceCurrency":"USD","description":"Monthly subscription"},{"@type":"Offer","name":"WordPress Website Starter","price":"1000","priceCurrency":"USD"},{"@type":"Offer","name":"WordPress Website Business","price":"1800","priceCurrency":"USD"}]}
+ld_home = {"@context":"https://schema.org","@type":"ProfessionalService","@id":BASE+"/#org","name":"Nybblex","url":BASE+"/","logo":BASE+"/assets/apple-touch-icon.png","image":BASE+"/assets/og-image.png","email":"info@nybblex.com","description":"Website design, WordPress development, AI assistants and automation, and managed websites for small businesses and growing companies.","areaServed":[{"@type":"Country","name":"United States"},{"@type":"Country","name":"United Kingdom"}],"sameAs":[FB],"priceRange":"$99/month - $3,000+","makesOffer":[{"@type":"Offer","name":"Launchpad managed website","price":"99","priceCurrency":"USD","description":"Monthly subscription"},{"@type":"Offer","name":"WordPress Website Starter","price":"1000","priceCurrency":"USD"},{"@type":"Offer","name":"WordPress Website Business","price":"1800","priceCurrency":"USD"}]}
 
 # ---------------- SERVICES
 faq = [
@@ -451,7 +464,7 @@ contact = f'''
 <label for="f-msg">Project details<textarea id="f-msg" name="message" rows="4" required></textarea></label>
 <button class="btn" type="submit">Send request<span class="arr">{ARR}</span></button>
 <input class="hp" type="text" name="website2" tabindex="-1" autocomplete="off" aria-hidden="true">
-<p class="note">We only use your details to reply to this request.</p>
+<p class="note">By sending this form you agree that we use your details to reply, as described in our <a href="/privacy/">Privacy Policy</a>.</p>
 <p class="status" role="status" hidden></p>
 </form>
 </div></section>
@@ -523,14 +536,57 @@ aipage = f'''
 {cta('Want an assistant for <em>your business?</em>')}
 '''
 
+# ---------------- LEGAL (drafts: have a lawyer check before relying on them)
+UPDATED = "December 20, 2026"
+MAIL = '<a href="mailto:info@nybblex.com">info@nybblex.com</a>'
+def legal(title, intro, parts):
+    body = "".join(f'<h2 id="{i}">{h}</h2>{t}' for i,h,t in parts)
+    return f'<section class="page-hero legal"><div class="wrap"><div class="doc"><span class="label">Legal</span><h1>{title}</h1><p class="upd">Last updated: {UPDATED}</p><p>{intro}</p>{body}</div></div></section>'
+
+privacy = legal("Privacy Policy", "This policy explains what Nybblex collects through nybblex.com, why, and what you can ask us to do. Nybblex is a web design and development studio registered in the United States.", [
+ ("collect","What we collect",'<ul><li><b>Contact form:</b> your name, email address and project details, and your phone number and company or website if you add them.</li><li><b>Email and calls:</b> what you send us, and the details you enter when you book a call.</li><li><b>Spam protection:</b> a scrambled (hashed) form of your IP address, used to limit repeated form messages.</li><li><b>Server logs:</b> our hosting provider may record technical details such as IP address, browser and pages requested.</li></ul>'),
+ ("use","How we use it",'<p>We use your details to reply to you, prepare quotes, deliver the work you ask for, send invoices and protect the site from abuse. We do not sell your personal information and we do not share it for advertising.</p><p>Form messages are emailed to us. The website does not keep a database of them.</p>'),
+ ("consent","Contact form consent",'<p>When you send the contact form, you agree that we may use the details in it to reply to your request. You can withdraw that agreement at any time by emailing us.</p>'),
+ ("others","Services that receive data",'<ul><li><b>Calendly:</b> opens when you book a call, under its own privacy policy.</li><li><b>Google Fonts:</b> loads the fonts on this site, so Google receives your IP address and browser details.</li><li><b>Our hosting and email providers:</b> store and deliver the site and our messages.</li><li><b>PayPal and Wise:</b> process payments if you become a client.</li></ul><p>Some of these providers may process data outside your country.</p>'),
+ ("cookies","Cookies and analytics",'<p>See our <a href="/cookies/">Cookie Policy</a>.</p>'),
+ ("keep","How long we keep it",'<p>We keep enquiries and client records for as long as we need them to reply, deliver work and meet legal or accounting duties. You can ask us to delete them sooner.</p>'),
+ ("rights","Your choices and rights",'<p>Email ' + MAIL + ' to see, correct or delete the personal information we hold about you, or to object to how we use it.</p>'),
+ ("laws","Local laws",'<p><b>California and other US states:</b> you may have rights to know, correct and delete your information. We do not sell personal information and do not track visitors across other websites, so the site does not respond differently to Do Not Track signals.</p><p><b>United Kingdom and European Union:</b> we use your details to take steps you ask for before a contract, to perform a contract, and for our legitimate interest in running and protecting the business. You may complain to your data protection authority, which in the UK is the Information Commissioner\u2019s Office.</p>'),
+ ("images","Images on this site",'<p>Some graphics on this site may be created with AI tools. Project screenshots, client logos and testimonial videos show real clients and their work, and belong to their owners.</p>'),
+ ("children","Children",'<p>This site is for businesses. It is not meant for children under 16 and we do not knowingly collect their information.</p>'),
+ ("contact","Contact and changes",'<p>Questions: ' + MAIL + '. If this policy changes, we update the date at the top of this page.</p>'),
+])
+
+terms = legal("Terms and Conditions", "These terms apply to your use of nybblex.com and to services you buy from Nybblex. A written scope or quote that you approve takes priority where it says something different.", [
+ ("services","Services and quotes",'<p>Prices on this site are in US dollars. Before custom work starts, you get a written scope and price to approve. Extra work is quoted before it is done. Third-party subscriptions, such as booking or email software, are billed to you by those providers.</p>'),
+ ("payment","Payment",'<p>We invoice through PayPal or Wise. WordPress projects are 50 percent to start and 50 percent before handover. Launchpad is $99 per month, billed in advance, with the first month paid before the site goes live.</p>'),
+ ("cancel","Cancelling a monthly plan",'<p>Launchpad and care plans have no long contract. To cancel, give us one month of notice (30 days for care plans). After the notice period a Launchpad site goes offline, and your content stays available for export for 30 days.</p>'),
+ ("refunds","Refund policy",'<p>If you cancel before work starts, we refund your payment in full. Once work has started or the site is live, payments are not refundable.</p>'),
+ ("own","Ownership",'<p><b>Launchpad:</b> you own your content and domain, and we host the site while your subscription is active. <b>WordPress projects:</b> you own the site, and we hand everything over at the end of the project. Third-party themes, plugins and fonts stay under their own licenses.</p>'),
+ ("yours","Your content",'<p>You confirm that you have the right to use the text, photos, logos and other material you give us.</p>'),
+ ("site","Using this website",'<p>Do not misuse the site, attempt to break its security, or copy its design and content without permission. The assistant examples and demos are illustrations and use made-up businesses or scripted replies.</p>'),
+ ("liability","Liability",'<p>We work with care, but we cannot promise that a website will never have errors or downtime, or that it will produce a particular amount of traffic or sales. To the extent the law allows, we are not liable for indirect loss, and our total liability for a service is limited to what you paid for it.</p>'),
+ ("contact","Contact",'<p>Questions about these terms: ' + MAIL + '.</p>'),
+])
+
+cookies = legal("Cookie Policy", "Cookies and similar storage are small pieces of information a website saves in your browser.", [
+ ("now","What this site stores today",'<p>This site does not set advertising or analytics cookies today. It saves one item in your browser: your answer to the cookie banner, so we do not ask again.</p>'),
+ ("analytics","Analytics",'<p>If we add analytics, it will load only if you choose Accept, and we will list it here.</p>'),
+ ("other","Other services",'<p>Booking a call opens Calendly, which sets its own cookies under its own policy. Fonts load from Google Fonts.</p>'),
+ ("change","Change your choice",'<p><button type="button" class="linkbtn" data-ck-open>Open cookie settings</button>. You can also delete stored data in your browser settings.</p>'),
+])
+
 pages = [
- ("/","index.html","Nybblex | Websites, AI Assistants & Automation for US Businesses","Nybblex designs websites and builds AI assistants and automations for small businesses in the United States. Managed websites from $99 per month.",home,None,ld_home),
- ("/services/","services/index.html","Website Design Packages & Pricing | Nybblex","Launchpad managed websites at $99 per month and WordPress websites from $1,000. Compare Starter, Business and Custom e-commerce packages.",services,"/services/",ld_faq),
+ ("/","index.html","Website Design, WordPress & AI Automation | Nybblex","Nybblex designs small business websites and builds AI assistants and automations in the US. WordPress since 2013. Managed websites from $99 per month.",home,None,ld_home),
+ ("/services/","services/index.html","Small Business Website Design Pricing | Nybblex","Launchpad managed websites at $99 per month and WordPress websites from $1,000. Compare Starter, Business and Custom e-commerce packages.",services,"/services/",ld_faq),
  ("/services/ai-automation/","services/ai-automation/index.html","AI Assistants & Automation for Business Websites | Nybblex","AI assistants, online booking, enquiry follow-up and email automation for business websites. Setup from $500, price agreed in writing before work starts.",aipage,"/services/",ld_ai),
- ("/work/","work/index.html","Our Work: WordPress Websites & Web Projects | Nybblex","WordPress websites designed and built by Nybblex: booking platforms, course sites, migrations and business websites.",work,"/work/",None),
- ("/testimonials/","testimonials/index.html","Client Testimonials | Nybblex","Video testimonials from Nybblex clients about their website projects.",testimonials,"/testimonials/",None),
- ("/about/","about/index.html","About Nybblex | Web Design & WordPress Development Studio","Nybblex is a US-registered web design and WordPress development studio. Custom websites, managed Launchpad sites and care plans for clients in the US and UK.",about,"/about/",None),
- ("/contact/","contact/index.html","Contact Nybblex | Request a Website Quote","Request a quote for a WordPress website or a Launchpad managed site. Email info@nybblex.com or book a 15-minute call.",contact,"/contact/",None),
+ ("/work/","work/index.html","WordPress Website Design Portfolio | Nybblex","WordPress websites designed and built by Nybblex: booking platforms, course sites, migrations and business websites.",work,"/work/",None),
+ ("/testimonials/","testimonials/index.html","Web Design Client Testimonials | Nybblex","Watch Nybblex clients talk about their websites and web projects in their own words, in short video testimonials from founders and business owners.",testimonials,"/testimonials/",None),
+ ("/about/","about/index.html","About Nybblex | Web Design & WordPress Development Studio","A US-registered web design and WordPress studio: custom websites, managed Launchpad sites and care plans for clients in the US and UK.",about,"/about/",None),
+ ("/privacy/","privacy/index.html","Privacy Policy | Nybblex","What Nybblex collects through this website, why, and what you can ask us to do.",privacy,None,None),
+ ("/terms/","terms/index.html","Terms, Payments and Refund Policy | Nybblex","Terms for Nybblex website and automation services, including payment, cancellation and refunds.",terms,None,None),
+ ("/cookies/","cookies/index.html","Cookie Policy | Nybblex","What this website stores in your browser and how to change your choice.",cookies,None,None),
+ ("/contact/","contact/index.html","Get a Website Design Quote | Contact Nybblex","Tell us about your website or automation project and get a written scope and fixed quote. Email info@nybblex.com or book a 15-minute call.",contact,"/contact/",None),
 ]
 for path,f,t,d,b,c,l in pages:
     out=os.path.join(ROOT,f); os.makedirs(os.path.dirname(out),exist_ok=True)
@@ -538,4 +594,20 @@ for path,f,t,d,b,c,l in pages:
 open(os.path.join(ROOT,"robots.txt"),"w").write(f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")
 open(os.path.join(ROOT,"sitemap.xml"),"w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+"".join(f"<url><loc>{BASE}{p[0]}</loc></url>\n" for p in pages)+"</urlset>\n")
 open(os.path.join(ROOT,"404.html"),"w").write(fix(page("/404","Page not found | Nybblex","Page not found.",f'<section class="page-hero"><div class="wrap"><span class="label">404</span><h1 style="margin-top:28px">This page <em>does not exist.</em></h1><p>The link may be old or mistyped.</p><div style="margin-top:36px">{btn("/","Back to home")}</div></div></section>')))
+open(os.path.join(ROOT,"llms.txt"),"w").write(f"""# Nybblex
+
+> US-registered web design and development studio. WordPress since 2013. Serves small and growing businesses in the US and UK.
+
+## Services and prices (US dollars)
+- Launchpad managed website: $99 per month
+- Custom WordPress website: Starter $1,000, Business $1,800, Custom or e-commerce from $3,000
+- AI assistants and automation: setup from $500, price agreed in writing
+- Care plans: $49, $99 or $199 per month. Hourly support: $50
+
+## Pages
+""" + "".join(f"- [{p[2].split(' | ')[0]}]({BASE}{p[0]}): {p[3]}\n" for p in pages) + """
+## Contact
+- Email: info@nybblex.com
+- Book a 15-minute call: https://calendly.com/saeed-nwz/15min
+""")
 print("built", [p[0] for p in pages])

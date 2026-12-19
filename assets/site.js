@@ -7,7 +7,10 @@ var NYBBLEX = {
 var PFX=(document.querySelector('meta[name="nyb-prefix"]')||{}).content||"";
 if (NYBBLEX.bookingUrl) document.querySelectorAll("[data-call],a[href*='topic=call']").forEach(function(a){ a.href = NYBBLEX.bookingUrl; a.target = "_blank"; a.rel = "noopener"; });
 var h=document.querySelector(".hdr");
-var wb=document.querySelector(".wa");function s(){h.classList.toggle("solid",window.scrollY>30);if(wb)wb.classList.toggle("on",window.scrollY>600)}s();window.addEventListener("scroll",s,{passive:true});
+var wb=document.querySelector(".wa");
+// The floating call button stays away from the hero and the closing call-to-action, which have their own buttons.
+function floatOk(){var top=document.querySelector(".hero,.page-hero"),end=document.querySelector(".big-cta")||document.querySelector("footer");return window.scrollY>600&&(!top||top.getBoundingClientRect().bottom<0)&&(!end||end.getBoundingClientRect().top>window.innerHeight)}
+function s(){h.classList.toggle("solid",window.scrollY>30);if(wb)wb.classList.toggle("on",floatOk())}s();window.addEventListener("scroll",s,{passive:true});
 var m=document.querySelector(".menu"),n=document.querySelector(".hdr nav");
 if(m)m.addEventListener("click",function(){var o=n.classList.toggle("open");m.setAttribute("aria-expanded",o);h.classList.add("solid")});
 var f=document.querySelector("form[data-quote]");
@@ -70,3 +73,13 @@ if(cr){var sl=[].slice.call(cr.querySelectorAll(".slide")),nav=cr.querySelector(
   ["mouseenter","focusin"].forEach(function(e){cr.addEventListener(e,function(){hold=true})});
   ["mouseleave","focusout"].forEach(function(e){cr.addEventListener(e,function(){hold=false})});
   cr.classList.add("js");nav.hidden=false;go(0);auto();}
+
+/* cookie choice: nothing optional loads unless the visitor accepts (load analytics here when added) */
+(function(){
+  var box=document.querySelector(".ck");if(!box)return;
+  var KEY="nyb-consent",get=function(){try{return localStorage.getItem(KEY)}catch(e){return null}};
+  var show=function(on){box.hidden=!on;document.body.classList.toggle("ck-open",on)};
+  if(!get())show(true);
+  box.addEventListener("click",function(e){var v=e.target.getAttribute("data-ck");if(!v)return;try{localStorage.setItem(KEY,v)}catch(x){}show(false)});
+  [].forEach.call(document.querySelectorAll("[data-ck-open]"),function(b){b.addEventListener("click",function(){show(true);box.querySelector("button").focus()})});
+})();

@@ -2,4 +2,4 @@
 deployment:
   tasks:
     - export DEPLOYPATH=/home5/chaseacc/public_html/
-    - /bin/cp -R index.html 404.html robots.txt sitemap.xml .htaccess contact.php assets services testimonials work about contact $DEPLOYPATH
+    - /bin/cp -R index.html 404.html robots.txt sitemap.xml llms.txt .htaccess contact.php assets services testimonials work about contact privacy terms cookies $DEPLOYPATH
