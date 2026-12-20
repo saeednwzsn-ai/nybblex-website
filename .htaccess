@@ -20,6 +20,13 @@ RewriteRule ^ /%1 [L,R=301]
 
 ErrorDocument 404 /404.html
 
+# Old website addresses that Google still lists
+<IfModule mod_alias.c>
+RedirectMatch 301 ^/(ecommerce-development-services|content-writing-services|graphic-desighn|search-engine-optimization|website-mangement-and-hosting)/?$ /services/
+RedirectMatch 301 ^/portfolio(/.*)?$ /work/
+RedirectMatch 301 ^/author(/.*)?$ /about/
+</IfModule>
+
 # Block hidden files, build files and anything that is not a website file
 <FilesMatch "^\.(?!well-known)|\.(py|md|yml|yaml|log|sh|bak|sql)$">
   Require all denied

@@ -58,6 +58,7 @@ def page(path, title, desc, body, cur=None, ld=None):
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="google-site-verification" content="-wuuyv5HeDWy05u6oCYPn5-8lo3luduQhhK8FMF88K0">
+<meta name="business-profile-verification" content="NR-jxBzB0KgP2YHZKXx9R-L-PqRQM9R3VbaJ6ZdQP20">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
